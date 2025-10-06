@@ -1,0 +1,564 @@
+/* Reset e Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #90EE90 100%);
+    overflow: hidden;
+    height: 100vh;
+    position: relative;
+}
+
+/* Animação de fundo com nuvens */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse 200px 100px at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse 150px 80px at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse 180px 90px at 60% 60%, rgba(255,255,255,0.25) 0%, transparent 50%);
+    animation: cloudMove 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes cloudMove {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+}
+
+/* Container Principal */
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Telas do Jogo */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Menu Principal */
+#main-menu {
+    background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 50%, #CDDC39 100%);
+    color: white;
+    text-align: center;
+}
+
+.menu-content {
+    max-width: 500px;
+    padding: 2rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.game-title {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.game-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.menu-btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.9);
+    color: #2E7D32;
+    font-weight: bold;
+}
+
+.menu-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.menu-btn.primary {
+    background: linear-gradient(45deg, #FF6B35, #F7931E);
+    color: white;
+}
+
+.energy-icons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.energy-icon {
+    font-size: 2rem;
+    animation: energyFloat 3s ease-in-out infinite;
+}
+
+.energy-icon.solar { animation-delay: 0s; }
+.energy-icon.wind { animation-delay: 1s; }
+.energy-icon.hydro { animation-delay: 2s; }
+
+@keyframes energyFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Tela de Instruções */
+#instructions {
+    background: linear-gradient(135deg, #2196F3 0%, #03A9F4 50%, #00BCD4 100%);
+    color: white;
+}
+
+.instructions-content {
+    max-width: 600px;
+    padding: 2rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.instructions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.instruction-item {
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.instruction-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* Área do Jogo */
+#game-area {
+    background: linear-gradient(to bottom, #87CEEB 0%, #98FB98 70%, #8FBC8F 100%);
+}
+
+#game-hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom, rgba(46,125,50,0.9), rgba(46,125,50,0.7));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    color: white;
+    z-index: 20;
+    border-bottom: 3px solid #4CAF50;
+}
+
+.hud-left, .hud-right {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.hud-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.hud-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+#energy-score, #current-level, #lives-count {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #FFEB3B;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.health-bar {
+    width: 200px;
+    height: 20px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.5);
+}
+
+#health-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    transition: width 0.5s ease;
+    border-radius: 8px;
+}
+
+.hud-btn {
+    padding: 0.5rem 1rem;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hud-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.05);
+}
+
+#game-canvas {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 80px);
+    background: transparent;
+    z-index: 15;
+}
+
+/* Controles Touch */
+#touch-controls {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    width: 100%;
+    display: none;
+    justify-content: space-between;
+    padding: 0 2rem;
+    z-index: 25;
+}
+
+.touch-left, .touch-right {
+    display: flex;
+    gap: 1rem;
+}
+
+.touch-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.8);
+    background: rgba(46,125,50,0.8);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(5px);
+}
+
+.touch-btn:active {
+    transform: scale(0.95);
+    background: rgba(46,125,50,1);
+}
+
+.jump-btn {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, #FF6B35, #F7931E);
+}
+
+/* Tela de Pergunta */
+#question-screen {
+    background: linear-gradient(135deg, #9C27B0 0%, #673AB7 50%, #3F51B5 100%);
+    color: white;
+}
+
+.question-content {
+    max-width: 700px;
+    padding: 2rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+#question-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+#question-text {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.option-btn {
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 15px;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.option-btn:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+}
+
+.option-btn.correct {
+    background: rgba(76,175,80,0.8);
+    border-color: #4CAF50;
+}
+
+.option-btn.wrong {
+    background: rgba(244,67,54,0.8);
+    border-color: #F44336;
+}
+
+.feedback {
+    background: rgba(255,255,255,0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-top: 1rem;
+}
+
+.feedback.hidden {
+    display: none;
+}
+
+/* Tela de Pausa */
+#pause-screen {
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+}
+
+.pause-content {
+    text-align: center;
+    color: white;
+    background: rgba(255,255,255,0.1);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.pause-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* Tela de Game Over */
+#game-over {
+    background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 50%, #CDDC39 100%);
+    color: white;
+}
+
+.game-over-content {
+    max-width: 500px;
+    padding: 3rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.final-stats {
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+}
+
+.stat-label {
+    font-weight: bold;
+}
+
+.game-over-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Tela de Carregamento */
+#loading-screen {
+    background: linear-gradient(135deg, #2E7D32 0%, #388E3C 50%, #4CAF50 100%);
+    color: white;
+}
+
+.loading-content {
+    text-align: center;
+    max-width: 400px;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 2rem 0;
+}
+
+.loading-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFEB3B, #FFC107);
+    width: 0%;
+    animation: loadingProgress 3s ease-in-out infinite;
+    border-radius: 10px;
+}
+
+@keyframes loadingProgress {
+    0% { width: 0%; }
+    50% { width: 70%; }
+    100% { width: 100%; }
+}
+
+.loading-tip {
+    font-style: italic;
+    opacity: 0.8;
+    animation: tipFade 2s ease-in-out infinite;
+}
+
+@keyframes tipFade {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    #touch-controls {
+        display: flex;
+    }
+    
+    .game-title {
+        font-size: 2rem;
+    }
+    
+    .menu-content, .instructions-content, .question-content {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    #game-hud {
+        height: 70px;
+        padding: 0 1rem;
+    }
+    
+    .hud-left, .hud-right {
+        gap: 1rem;
+    }
+    
+    .health-bar {
+        width: 150px;
+    }
+    
+    #game-canvas {
+        top: 70px;
+        height: calc(100% - 70px - 120px);
+    }
+    
+    .instructions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 1.5rem;
+    }
+    
+    .menu-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    #game-hud {
+        height: 60px;
+        font-size: 0.9rem;
+    }
+    
+    #energy-score, #current-level, #lives-count {
+        font-size: 1.2rem;
+    }
+    
+    .health-bar {
+        width: 120px;
+        height: 15px;
+    }
+    
+    #game-canvas {
+        top: 60px;
+        height: calc(100% - 60px - 120px);
+    }
+}

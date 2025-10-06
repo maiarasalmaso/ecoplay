@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoForca - Energia Renovável</title>
+    <link rel="stylesheet" href="css/eco-forca.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-content">
+                <h1>🌱 EcoForca 🔋</h1>
+                <p>Descubra palavras sobre energia renovável!</p>
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Pontos:</span>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Nível:</span>
+                        <span id="level">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Energia:</span>
+                        <span id="energy">100</span>⚡
+                    </div>
+                    <div class="stat timer-stat">
+                        <span class="stat-label">Tempo:</span>
+                        <span id="timer">30</span>s
+                        <div id="timerBar" class="timer-bar">
+                            <div id="timerProgress" class="timer-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Area -->
+        <main class="game-main">
+            <!-- Welcome Screen -->
+            <div id="welcomeScreen" class="screen active">
+                <div class="welcome-content">
+                    <h2>🌟 Bem-vindo ao EcoForca! 🌟</h2>
+                    <p>Descubra palavras relacionadas à energia renovável e sustentabilidade!</p>
+                    <div class="energy-sources">
+                        <div class="energy-source">
+                            <div class="energy-icon">☀️</div>
+                            <span>Solar</span>
+                        </div>
+                        <div class="energy-source">
+                            <div class="energy-icon">💨</div>
+                            <span>Eólica</span>
+                        </div>
+                        <div class="energy-source">
+                            <div class="energy-icon">💧</div>
+                            <span>Hidrelétrica</span>
+                        </div>
+                        <div class="energy-source">
+                            <div class="energy-icon">🌱</div>
+                            <span>Biomassa</span>
+                        </div>
+                    </div>
+                    <button id="startGame" class="start-btn">🎮 Começar Jogo</button>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="gameScreen" class="screen">
+                <div class="game-content">
+                    <!-- Hangman Drawing -->
+                    <div class="hangman-container">
+                        <svg id="hangman" width="200" height="250" viewBox="0 0 200 250">
+                            <!-- Base -->
+                            <line x1="10" y1="230" x2="150" y2="230" stroke="#8B4513" stroke-width="4"/>
+                            <!-- Pole -->
+                            <line x1="30" y1="230" x2="30" y2="20" stroke="#8B4513" stroke-width="4"/>
+                            <!-- Top -->
+                            <line x1="30" y1="20" x2="120" y2="20" stroke="#8B4513" stroke-width="4"/>
+                            <!-- Noose -->
+                            <line x1="120" y1="20" x2="120" y2="50" stroke="#8B4513" stroke-width="4"/>
+                            
+                            <!-- Body parts (hidden initially) -->
+                            <circle id="head" cx="120" cy="60" r="10" stroke="#333" stroke-width="2" fill="none" style="display: none"/>
+                            <line id="body" x1="120" y1="70" x2="120" y2="150" stroke="#333" stroke-width="2" style="display: none"/>
+                            <line id="leftArm" x1="120" y1="100" x2="90" y2="130" stroke="#333" stroke-width="2" style="display: none"/>
+                            <line id="rightArm" x1="120" y1="100" x2="150" y2="130" stroke="#333" stroke-width="2" style="display: none"/>
+                            <line id="leftLeg" x1="120" y1="150" x2="90" y2="180" stroke="#333" stroke-width="2" style="display: none"/>
+                            <line id="rightLeg" x1="120" y1="150" x2="150" y2="180" stroke="#333" stroke-width="2" style="display: none"/>
+                        </svg>
+                    </div>
+
+                    <!-- Word Display -->
+                    <div class="word-container">
+                        <div id="wordDisplay" class="word-display"></div>
+                        <div id="wordHint" class="word-hint"></div>
+                    </div>
+
+                    <!-- Alphabet -->
+                    <div class="alphabet-container">
+                        <div id="alphabet" class="alphabet"></div>
+                    </div>
+
+                    <!-- Game Controls -->
+                    <div class="game-controls">
+                        <button id="hintBtn" class="control-btn">💡 Dica</button>
+                        <button id="newWordBtn" class="control-btn">🔄 Nova Palavra</button>
+                        <button id="pauseBtn" class="control-btn">⏸️ Pausar</button>
+                    </div>
+
+                    <!-- Lives Display -->
+                    <div class="lives-container">
+                        <span>Vidas: </span>
+                        <div id="livesDisplay" class="lives-display">
+                            <span class="life">❤️</span>
+                            <span class="life">❤️</span>
+                            <span class="life">❤️</span>
+                            <span class="life">❤️</span>
+                            <span class="life">❤️</span>
+                            <span class="life">❤️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="screen">
+                <div class="game-over-content">
+                    <h2 id="gameOverTitle">🎮 Fim de Jogo!</h2>
+                    <div id="gameOverMessage" class="game-over-message"></div>
+                    <div id="finalScore" class="final-score"></div>
+                    <div class="game-over-buttons">
+                        <button id="playAgainBtn" class="control-btn">🔄 Jogar Novamente</button>
+                        <button id="backToMenuBtn" class="control-btn">🏠 Menu Principal</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="pauseScreen" class="screen">
+                <div class="pause-content">
+                    <h2>⏸️ Jogo Pausado</h2>
+                    <p>Descanse um pouco e volte quando estiver pronto!</p>
+                    <div class="pause-buttons">
+                        <button id="resumeBtn" class="control-btn">▶️ Continuar</button>
+                        <button id="restartBtn" class="control-btn">🔄 Reiniciar</button>
+                        <button id="exitBtn" class="control-btn">🚪 Sair</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation -->
+        <nav class="game-nav">
+            <a href="games.html" class="nav-btn">🎮 Jogos</a>
+            <a href="index.html" class="nav-btn">🏠 Início</a>
+        </nav>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/eco-forca.js"></script>
+</body>
+</html>

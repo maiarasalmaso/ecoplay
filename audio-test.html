@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 Teste do Sistema de Áudio - EcoHero</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .test-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .test-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn.secondary {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+        }
+        
+        .btn.warning {
+            background: linear-gradient(45deg, #FF9800, #F57C00);
+        }
+        
+        .btn.danger {
+            background: linear-gradient(45deg, #f44336, #d32f2f);
+        }
+        
+        .results {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 5px;
+            font-weight: bold;
+        }
+        
+        .status.success {
+            background: #4CAF50;
+        }
+        
+        .status.error {
+            background: #f44336;
+        }
+        
+        .status.warning {
+            background: #FF9800;
+        }
+        
+        .status.info {
+            background: #2196F3;
+        }
+        
+        .game-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .game-link {
+            display: block;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .game-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .volume-slider {
+            flex: 1;
+            height: 5px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+        }
+    </style>
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="audio/audio-test.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Teste do Sistema de Áudio EcoHero</h1>
+        
+        <!-- Status do Sistema -->
+        <div class="test-section">
+            <h2>📊 Status do Sistema</h2>
+            <div id="systemStatus">
+                <div class="status info">Carregando...</div>
+            </div>
+            <div class="volume-control">
+                <label>🔊 Volume:</label>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70">
+                <span id="volumeValue">70%</span>
+            </div>
+        </div>
+        
+        <!-- Testes Automáticos -->
+        <div class="test-section">
+            <h2>🧪 Testes Automáticos</h2>
+            <div class="test-buttons">
+                <button class="btn" onclick="runAllTests()">🚀 Executar Todos os Testes</button>
+                <button class="btn secondary" onclick="testBasicSounds()">🔊 Testar Sons Básicos</button>
+                <button class="btn secondary" onclick="testAutoplay()">⏯️ Testar Autoplay</button>
+                <button class="btn warning" onclick="clearResults()">🗑️ Limpar Resultados</button>
+            </div>
+            <div id="testResults" class="results" style="display: none;"></div>
+        </div>
+        
+        <!-- Testes Manuais -->
+        <div class="test-section">
+            <h2>🎮 Testes Manuais de Sons</h2>
+            <div class="test-buttons">
+                <button class="btn" onclick="playTestSound('click')">🖱️ Click</button>
+                <button class="btn" onclick="playTestSound('hover')">👆 Hover</button>
+                <button class="btn" onclick="playTestSound('levelStart')">🎯 Level Start</button>
+                <button class="btn" onclick="playTestSound('levelComplete')">🏆 Level Complete</button>
+                <button class="btn" onclick="playTestSound('achievement')">🎉 Achievement</button>
+                <button class="btn" onclick="playTestSound('quizCorrect')">✅ Quiz Correct</button>
+                <button class="btn" onclick="playTestSound('quizWrong')">❌ Quiz Wrong</button>
+                <button class="btn" onclick="playTestSound('timeWarning')">⏰ Time Warning</button>
+                <button class="btn" onclick="playTestSound('gameOver')">💀 Game Over</button>
+                <button class="btn" onclick="playTestSound('victory')">🎊 Victory</button>
+            </div>
+        </div>
+        
+        <!-- Controles de Áudio -->
+        <div class="test-section">
+            <h2>🎛️ Controles de Áudio</h2>
+            <div class="test-buttons">
+                <button class="btn secondary" onclick="toggleAudio()">🔇 Toggle Audio</button>
+                <button class="btn secondary" onclick="resumeAudio()">▶️ Resume Audio</button>
+                <button class="btn warning" onclick="resetAudio()">🔄 Reset Audio</button>
+                <button class="btn danger" onclick="forceInitialize()">⚡ Force Initialize</button>
+            </div>
+        </div>
+        
+        <!-- Links para Jogos -->
+        <div class="test-section">
+            <h2>🎮 Testar nos Jogos</h2>
+            <div class="game-links">
+                <a href="memory-game.html" class="game-link">🧠 Memory Game</a>
+                <a href="ecosons.html" class="game-link">🔊 EcoSons</a>
+                <a href="eco-match.html" class="game-link">🎯 Eco Match</a>
+                <a href="eco-garden.html" class="game-link">🌱 Eco Garden</a>
+                <a href="eco-city.html" class="game-link">🏙️ Eco City</a>
+                <a href="eco-math.html" class="game-link">🔢 Eco Math</a>
+                <a href="ecoquiz.html" class="game-link">❓ Eco Quiz</a>
+                <a href="energia-renovavel.html" class="game-link">⚡ Energia Renovável</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis globais
+        let testRunning = false;
+        
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', async () => {
+            await updateSystemStatus();
+            setupVolumeControl();
+            
+            // Aguardar um pouco para garantir que tudo foi carregado
+            setTimeout(updateSystemStatus, 1000);
+        });
+        
+        // Atualizar status do sistema
+        async function updateSystemStatus() {
+            const statusDiv = document.getElementById('systemStatus');
+            const statuses = [];
+            
+            // Verificar AudioManager
+            if (window.audioManager) {
+                if (window.audioManager.isInitialized) {
+                    statuses.push('<div class="status success">✅ AudioManager Inicializado</div>');
+                } else {
+                    statuses.push('<div class="status warning">⚠️ AudioManager Não Inicializado</div>');
+                }
+                
+                statuses.push(`<div class="status info">🔊 Áudio ${window.audioManager.enabled ? 'Habilitado' : 'Desabilitado'}</div>`);
+                statuses.push(`<div class="status info">📱 Modo: ${window.audioManager.useHTMLAudio ? 'HTML Audio' : 'Web Audio API'}</div>`);
+            } else {
+                statuses.push('<div class="status error">❌ AudioManager Não Encontrado</div>');
+            }
+            
+            // Verificar Sistema Unificado
+            if (window.audioUnified) {
+                statuses.push('<div class="status success">✅ Sistema Unificado Carregado</div>');
+                
+                const isAvailable = window.audioUnified.isAudioAvailable();
+                statuses.push(`<div class="status ${isAvailable ? 'success' : 'warning'}">🎵 Áudio ${isAvailable ? 'Disponível' : 'Indisponível'}</div>`);
+            } else {
+                statuses.push('<div class="status error">❌ Sistema Unificado Não Encontrado</div>');
+            }
+            
+            // Verificar AudioTester
+            if (window.audioTester) {
+                statuses.push('<div class="status success">✅ AudioTester Carregado</div>');
+            } else {
+                statuses.push('<div class="status warning">⚠️ AudioTester Não Encontrado</div>');
+            }
+            
+            statusDiv.innerHTML = statuses.join('');
+        }
+        
+        // Configurar controle de volume
+        function setupVolumeControl() {
+            const volumeSlider = document.getElementById('volumeSlider');
+            const volumeValue = document.getElementById('volumeValue');
+            
+            volumeSlider.addEventListener('input', (e) => {
+                const volume = e.target.value / 100;
+                volumeValue.textContent = e.target.value + '%';
+                
+                if (window.audioManager) {
+                    window.audioManager.setVolume(volume);
+                }
+                
+                if (window.audioUnified) {
+                    window.audioUnified.setVolume(volume);
+                }
+            });
+        }
+        
+        // Executar todos os testes
+        async function runAllTests() {
+            if (testRunning) return;
+            testRunning = true;
+            
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = '<div class="status info">🧪 Executando testes...</div>';
+            
+            try {
+                if (window.audioTester) {
+                    const results = await window.audioTester.runAllTests();
+                    displayTestResults(results);
+                } else {
+                    resultsDiv.innerHTML = '<div class="status error">❌ AudioTester não disponível</div>';
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `<div class="status error">❌ Erro nos testes: ${error.message}</div>`;
+            }
+            
+            testRunning = false;
+        }
+        
+        // Exibir resultados dos testes
+        function displayTestResults(results) {
+            const resultsDiv = document.getElementById('testResults');
+            let html = '<h3>📊 Resultados dos Testes</h3>';
+            
+            results.results.forEach((result, index) => {
+                const statusClass = result.success ? 'success' : 'error';
+                const icon = result.success ? '✅' : '❌';
+                html += `
+                    <div class="status ${statusClass}">
+                        ${icon} ${result.name}: ${result.message}
+                    </div>
+                `;
+            });
+            
+            html += `
+                <div class="status info">
+                    📈 Taxa de Sucesso: ${results.percentage}% (${results.passed}/${results.total})
+                </div>
+            `;
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        // Testar sons básicos
+        async function testBasicSounds() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = '<div class="status info">🔊 Testando sons básicos...</div>';
+            
+            if (window.audioTester) {
+                const result = await window.audioTester.testBasicSounds();
+                resultsDiv.innerHTML = `
+                    <div class="status ${result.success ? 'success' : 'error'}">
+                        ${result.success ? '✅' : '❌'} ${result.message}
+                    </div>
+                `;
+            }
+        }
+        
+        // Testar autoplay
+        async function testAutoplay() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = '<div class="status info">⏯️ Testando autoplay...</div>';
+            
+            if (window.audioTester) {
+                const result = await window.audioTester.testAutoplayHandling();
+                resultsDiv.innerHTML = `
+                    <div class="status ${result.success ? 'success' : 'error'}">
+                        ${result.success ? '✅' : '❌'} ${result.message}
+                    </div>
+                `;
+            }
+        }
+        
+        // Reproduzir som de teste
+        function playTestSound(soundName) {
+            try {
+                if (window.audioUnified) {
+                    const success = window.audioUnified.playSound(soundName, 0.7);
+                    console.log(`Som ${soundName}: ${success ? 'Sucesso' : 'Falha'}`);
+                } else if (window.audioManager) {
+                    window.audioManager.playSound(soundName, 0.7);
+                    console.log(`Som ${soundName}: Executado via AudioManager`);
+                } else {
+                    console.warn('Nenhum sistema de áudio disponível');
+                }
+            } catch (error) {
+                console.error(`Erro ao reproduzir som ${soundName}:`, error);
+            }
+        }
+        
+        // Controles de áudio
+        function toggleAudio() {
+            if (window.audioManager) {
+                window.audioManager.toggle();
+                updateSystemStatus();
+            }
+        }
+        
+        function resumeAudio() {
+            if (window.audioUnified) {
+                window.audioUnified.resume();
+            } else if (window.audioManager) {
+                window.audioManager.resume();
+            }
+            updateSystemStatus();
+        }
+        
+        function resetAudio() {
+            if (window.audioManager) {
+                window.audioManager.reset();
+                updateSystemStatus();
+            }
+        }
+        
+        async function forceInitialize() {
+            try {
+                if (window.audioManager) {
+                    await window.audioManager.forceInitialize();
+                }
+                if (window.audioUnified) {
+                    await window.audioUnified.init();
+                }
+                updateSystemStatus();
+            } catch (error) {
+                console.error('Erro ao forçar inicialização:', error);
+            }
+        }
+        
+        function clearResults() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.style.display = 'none';
+            resultsDiv.innerHTML = '';
+        }
+        
+        // Log de inicialização
+        console.log('🔧 Página de teste de áudio carregada');
+        console.log('📋 Comandos disponíveis:');
+        console.log('  - testAudio(): Executar todos os testes');
+        console.log('  - testGameAudio(gameId): Testar sons de um jogo específico');
+        console.log('  - playTestSound(soundName): Reproduzir um som específico');
+    </script>
+</body>
+</html>

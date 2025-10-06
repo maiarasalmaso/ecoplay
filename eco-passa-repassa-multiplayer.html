@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 EcoQuiz Passa ou Repassa Multiplayer - EcoPlay</title>
+    <link rel="stylesheet" href="css/eco-passa-repassa.css">
+    <link rel="stylesheet" href="css/multiplayer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Conexão -->
+    <div id="connection-screen" class="screen active">
+        <div class="connection-container">
+            <div class="game-header">
+                <h1 class="game-title">🎯 EcoQuiz Passa ou Repassa</h1>
+                <p class="game-subtitle">Multiplayer Local!</p>
+            </div>
+            
+            <div id="connection-status" class="connection-status">
+                <div class="connection-indicator disconnected">
+                    <div class="indicator-dot"></div>
+                    <span id="status-text">Clique para conectar ao servidor</span>
+                </div>
+                <button id="connect-server" class="connect-btn">🔗 Conectar</button>
+            </div>
+            
+            <div id="connection-options" class="connection-options" style="display: none;">
+                <div class="room-actions">
+                    <button id="create-room-btn" class="action-btn primary">🏠 Criar Sala</button>
+                    <button id="join-room-btn" class="action-btn secondary">🚪 Entrar em Sala</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Criar Sala -->
+    <div id="create-room-screen" class="screen">
+        <div class="room-setup-container">
+            <div class="room-header">
+                <h2>🏠 Criar Nova Sala</h2>
+                <button id="back-to-connection" class="back-btn">← Voltar</button>
+            </div>
+            
+            <div class="room-config">
+                <div class="host-setup">
+                    <h3>Informações do Host</h3>
+                    <div class="team-input-group">
+                        <label for="host-name">Seu Nome:</label>
+                        <input type="text" id="host-name" placeholder="Digite seu nome" maxlength="20" required>
+                    </div>
+                </div>
+                
+                <div class="team-setup">
+                    <h3>Configurar Equipes</h3>
+                    <div class="team-inputs">
+                        <div class="team-input-group">
+                            <label for="create-team1-name">Nome da Equipe 1:</label>
+                            <input type="text" id="create-team1-name" placeholder="Equipe Solar" maxlength="20">
+                        </div>
+                        <div class="team-input-group">
+                            <label for="create-team2-name">Nome da Equipe 2:</label>
+                            <input type="text" id="create-team2-name" placeholder="Equipe Eólica" maxlength="20">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="difficulty-selection">
+                    <h3>Nível de Dificuldade:</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" data-difficulty="facil">🌱 Fácil</button>
+                        <button class="difficulty-btn active" data-difficulty="medio">⚡ Médio</button>
+                        <button class="difficulty-btn" data-difficulty="dificil">🔥 Difícil</button>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="confirm-create-room" class="create-btn">🚀 Criar Sala</button>
+        </div>
+    </div>
+
+    <!-- Tela de Entrar em Sala -->
+    <div id="join-room-screen" class="screen">
+        <div class="join-room-container">
+            <div class="room-header">
+                <h2>🚪 Entrar em Sala</h2>
+                <button id="back-to-connection-join" class="back-btn">← Voltar</button>
+            </div>
+            
+            <div class="join-form">
+                <div class="input-group">
+                    <label for="player-name">Seu Nome:</label>
+                    <input type="text" id="player-name" placeholder="Digite seu nome" maxlength="20" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="room-code">Código da Sala:</label>
+                    <input type="text" id="room-code" placeholder="Digite o código" maxlength="6" style="text-transform: uppercase;">
+                </div>
+                
+                <div class="team-selection">
+                    <h3>Escolher Equipe:</h3>
+                    <div class="team-buttons">
+                        <button class="team-btn" data-team="team1">
+                            <span class="team-icon">🌞</span>
+                            <span class="team-name">Equipe 1</span>
+                        </button>
+                        <button class="team-btn" data-team="team2">
+                            <span class="team-icon">💨</span>
+                            <span class="team-name">Equipe 2</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="confirm-join-room" class="join-btn">🎮 Entrar na Sala</button>
+        </div>
+    </div>
+
+    <!-- Tela de Lobby -->
+    <div id="lobby-screen" class="screen">
+        <div class="lobby-container">
+            <div class="lobby-header">
+                <h2>🏠 Sala: <span id="room-code-display">ABC123</span></h2>
+                <div class="lobby-actions">
+                    <button id="copy-room-code" class="copy-btn">📋 Copiar Código</button>
+                    <button id="leave-room" class="leave-btn">🚪 Sair</button>
+                </div>
+            </div>
+            
+            <div class="teams-lobby">
+                <div class="team-lobby team1-lobby">
+                    <h3 id="team1-lobby-name">Equipe Solar</h3>
+                    <div class="players-list" id="team1-players">
+                        <!-- Jogadores da equipe 1 serão adicionados aqui -->
+                    </div>
+                </div>
+                
+                <div class="vs-lobby">VS</div>
+                
+                <div class="team-lobby team2-lobby">
+                    <h3 id="team2-lobby-name">Equipe Eólica</h3>
+                    <div class="players-list" id="team2-players">
+                        <!-- Jogadores da equipe 2 serão adicionados aqui -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lobby-info">
+                <div class="game-settings">
+                    <span class="setting">Dificuldade: <strong id="lobby-difficulty">Médio</strong></span>
+                </div>
+                
+                <div id="host-controls" class="host-controls" style="display: none;">
+                    <button id="start-multiplayer-game" class="start-game-btn">🚀 Iniciar Jogo</button>
+                </div>
+                
+                <div id="waiting-message" class="waiting-message">
+                    Aguardando o host iniciar o jogo...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela do Jogo Multiplayer -->
+    <div id="multiplayer-game-screen" class="screen">
+        <div class="game-container">
+            <!-- Header do Jogo -->
+            <div class="game-header-playing">
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Pergunta</span>
+                        <span class="stat-value"><span id="mp-question-number">1</span>/<span id="mp-total-questions">20</span></span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Tempo</span>
+                        <span id="mp-timer" class="stat-value">60s</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Sala</span>
+                        <span id="mp-room-code" class="stat-value">ABC123</span>
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <button id="mp-pause-btn" class="pause-btn">⏸️</button>
+                </div>
+            </div>
+
+            <!-- Placar das Equipes -->
+            <div class="scoreboard">
+                <div class="team team1" id="mp-team1">
+                    <div class="team-name" id="mp-team1-name">Equipe Solar</div>
+                    <div class="team-score" id="mp-team1-score">0</div>
+                    <div class="team-players" id="mp-team1-players">
+                        <!-- Lista de jogadores da equipe 1 -->
+                    </div>
+                </div>
+                
+                <div class="vs-indicator">VS</div>
+                
+                <div class="team team2" id="mp-team2">
+                    <div class="team-name" id="mp-team2-name">Equipe Eólica</div>
+                    <div class="team-score" id="mp-team2-score">0</div>
+                    <div class="team-players" id="mp-team2-players">
+                        <!-- Lista de jogadores da equipe 2 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área da Pergunta -->
+            <div class="question-area">
+                <div class="current-team-indicator" id="mp-current-team">
+                    🌟 Vez da Equipe Solar
+                </div>
+                
+                <div class="question-card">
+                    <div class="question-category" id="mp-question-category">Energia Solar</div>
+                    <div class="question-text" id="mp-question-text">
+                        Qual é a principal fonte de energia renovável que vem do sol?
+                    </div>
+                </div>
+                
+                <div class="question-actions" id="mp-question-actions">
+                    <button id="mp-pass-btn" class="action-btn pass-btn">
+                        ⏭️ Passar
+                    </button>
+                    <button id="mp-answer-btn" class="action-btn answer-btn">
+                        ✅ Responder
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área de Alternativas -->
+            <div class="alternatives-area" id="mp-alternatives-area" style="display: none;">
+                <div class="alternatives-container">
+                    <h3>Escolha a alternativa correta:</h3>
+                    <div class="alternatives-grid" id="mp-alternatives-grid">
+                        <!-- Alternativas serão inseridas dinamicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área de Resultado -->
+            <div class="result-area" id="mp-result-area" style="display: none;">
+                <div class="result-content">
+                    <div class="result-message" id="mp-result-message"></div>
+                    <div class="correct-answer" id="mp-correct-answer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Fim de Jogo Multiplayer -->
+    <div id="mp-gameOver-screen" class="screen overlay">
+        <div class="game-over-container">
+            <div class="winner-announcement">
+                <h2 id="mp-winner-text">🏆 Parabéns!</h2>
+                <div id="mp-winner-team" class="winner-team">Equipe Solar Venceu!</div>
+                <div class="final-scores">
+                    <div class="final-score" id="mp-final-team1-score">
+                        <span class="team-name">Equipe Solar:</span>
+                        <span class="score">15 pontos</span>
+                    </div>
+                    <div class="final-score" id="mp-final-team2-score">
+                        <span class="team-name">Equipe Eólica:</span>
+                        <span class="score">12 pontos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-over-actions">
+                <button id="mp-back-lobby" class="back-lobby-btn">🏠 Voltar ao Lobby</button>
+                <button id="mp-back-menu" class="back-menu-btn">🏠 Menu Principal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensagens de Status -->
+    <div id="status-messages" class="status-messages"></div>
+
+    <!-- Scripts -->
+    <script src="js/eco-passa-repassa-multiplayer.js"></script>
+</body>
+</html>

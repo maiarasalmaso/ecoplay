@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Adventure - Aventura Ecológica</title>
+    <link rel="stylesheet" href="css/space-adventure.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela do Menu Principal -->
+    <div id="menu-screen" class="screen active">
+        <div class="menu-container">
+            <button class="back-btn" onclick="window.location.href='games.html'">
+                ← Voltar aos Jogos
+            </button>
+            <h1 class="game-title">ECO ADVENTURE</h1>
+            <p class="game-subtitle">Colete energia renovável e aprenda sobre sustentabilidade!</p>
+            <div class="menu-buttons">
+                <button class="menu-btn primary" onclick="game.startGame()">
+                    <span class="btn-icon">🧭</span>
+                    Iniciar Jogo
+                </button>
+                <button class="menu-btn" onclick="game.showScreen('instructions-screen')">
+                    <span class="btn-icon">📖</span>
+                    Instruções
+                </button>
+                <button class="menu-btn" onclick="game.showScreen('energy-guide-screen')">
+                    <span class="btn-icon">⚡</span>
+                    Guia de Energia
+                </button>
+                <button class="menu-btn" onclick="game.toggleAudio()">
+                    <span class="btn-icon" id="audio-icon">🔊</span>
+                    <span id="audio-text">Som: Ligado</span>
+                </button>
+            </div>
+            <div class="game-info">
+                <p>Versão 2.0 - Aventura Ecológica Educativa</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Instruções -->
+    <div id="instructions-screen" class="screen">
+        <div class="instructions-container">
+            <h2 class="instructions-title">Como Jogar</h2>
+            <div class="instructions-content">
+                <div class="instruction-item">
+                    <span class="instruction-icon">⌨️</span>
+                    <div class="instruction-text">
+                        <h3>Controles</h3>
+                        <p>Use as setas do teclado ou WASD para mover seu personagem</p>
+                        <p>Barra de espaço para acelerar</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">⚡</span>
+                    <div class="instruction-text">
+                        <h3>Objetivo</h3>
+                        <p>Colete itens de energia renovável para ganhar pontos e evite obstáculos</p>
+                        <p>Responda perguntas sobre energia renovável para avançar de nível</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">🎯</span>
+                    <div class="instruction-text">
+                        <h3>Sistema de Pontuação</h3>
+                        <p>Energia renovável: +10 pontos cada</p>
+                        <p>Respostas corretas: +50 pontos</p>
+                        <p>Bônus de nível: +100 pontos</p>
+                    </div>
+                </div>
+            </div>
+            <button class="menu-btn primary" onclick="game.quitToMenu()">
+                <span class="btn-icon">🔙</span>
+                Voltar ao Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela do Guia de Energia -->
+    <div id="energy-guide-screen" class="screen">
+        <div class="instructions-container">
+            <h2 class="instructions-title">Guia de Energia Renovável</h2>
+            <div class="instructions-content">
+                <div class="instruction-item">
+                    <span class="instruction-icon">☀️</span>
+                    <div class="instruction-text">
+                        <h3>Energia Solar</h3>
+                        <p>Colete painéis solares para capturar a energia do sol!</p>
+                        <p><strong>Efeito:</strong> Aumenta sua velocidade temporariamente</p>
+                        <p><strong>Cor:</strong> Amarelo dourado brilhante</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">💨</span>
+                    <div class="instruction-text">
+                        <h3>Energia Eólica</h3>
+                        <p>Colete turbinas eólicas que giram com o vento!</p>
+                        <p><strong>Efeito:</strong> Multiplica seus pontos por 2x</p>
+                        <p><strong>Cor:</strong> Azul céu com rotação</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">🛡️</span>
+                    <div class="instruction-text">
+                        <h3>Escudo Ecológico</h3>
+                        <p>Proteção especial feita de energia limpa!</p>
+                        <p><strong>Efeito:</strong> Te protege de 1 impacto com asteroides</p>
+                        <p><strong>Cor:</strong> Verde brilhante com partículas</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">🌱</span>
+                    <div class="instruction-text">
+                        <h3>Por que Energia Renovável?</h3>
+                        <p>• Não polui o meio ambiente</p>
+                        <p>• É uma fonte inesgotável de energia</p>
+                        <p>• Ajuda a proteger nosso planeta</p>
+                        <p>• É o futuro da energia limpa!</p>
+                    </div>
+                </div>
+            </div>
+            <button class="menu-btn primary" onclick="game.quitToMenu()">
+                <span class="btn-icon">🔙</span>
+                Voltar ao Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela do Jogo -->
+    <div id="game-screen" class="screen">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- HUD do Jogo -->
+        <div class="game-hud">
+            <div class="hud-left">
+                <div class="hud-item">
+                    <span class="hud-label">Pontuação:</span>
+                    <span class="hud-value" id="score-display">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Nível:</span>
+                    <span class="hud-value" id="level-display">1</span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div class="lives-container">
+                    <span class="hud-label">Vidas:</span>
+                    <div class="lives-display" id="lives-display">
+                        <span class="life">❤️</span>
+                        <span class="life">❤️</span>
+                        <span class="life">❤️</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hud-right">
+                <button class="hud-btn" onclick="game.pauseGame()">
+                    <span class="btn-icon">⏸️</span>
+                    Pausar
+                </button>
+            </div>
+        </div>
+
+        <!-- Controles Touch para Mobile -->
+        <div class="touch-controls" id="touch-controls">
+            <div class="touch-dpad">
+                <button class="touch-btn up" data-direction="up">↑</button>
+                <div class="touch-middle">
+                    <button class="touch-btn left" data-direction="left">←</button>
+                    <button class="touch-btn right" data-direction="right">→</button>
+                </div>
+                <button class="touch-btn down" data-direction="down">↓</button>
+            </div>
+            <div class="touch-actions">
+                <button class="touch-btn boost" data-action="boost">🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Pergunta -->
+    <div id="question-screen" class="screen">
+        <div class="question-container">
+            <div class="question-header">
+                <h2 class="question-title">Pergunta Espacial</h2>
+                <div class="question-timer">
+                    <span class="timer-label">Tempo:</span>
+                    <span class="timer-value" id="question-timer">10</span>s
+                </div>
+            </div>
+            <div class="question-content">
+                <p class="question-text" id="question-text">Carregando pergunta...</p>
+                <div class="question-options" id="question-options">
+                    <!-- Opções serão inseridas dinamicamente -->
+                </div>
+            </div>
+            <div class="question-explanation" id="question-explanation" style="display: none;">
+                <h3>Explicação:</h3>
+                <p id="explanation-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Pausa -->
+    <div id="pause-screen" class="screen">
+        <div class="pause-container">
+            <h2 class="pause-title">Jogo Pausado</h2>
+            <div class="pause-buttons">
+                <button class="menu-btn primary" onclick="game.resumeGame()">
+                    <span class="btn-icon">▶️</span>
+                    Continuar
+                </button>
+                <button class="menu-btn" onclick="game.restartGame()">
+                    <span class="btn-icon">🔄</span>
+                    Reiniciar
+                </button>
+                <button class="menu-btn" onclick="game.quitToMenu()">
+                    <span class="btn-icon">🏠</span>
+                    Menu Principal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Game Over -->
+    <div id="gameover-screen" class="screen">
+        <div class="gameover-container">
+            <h2 class="gameover-title">Game Over</h2>
+            <div class="final-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Pontuação Final:</span>
+                    <span class="stat-value" id="final-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Nível Alcançado:</span>
+                    <span class="stat-value" id="final-level">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Respostas Corretas:</span>
+                    <span class="stat-value" id="final-answers">0</span>
+                </div>
+            </div>
+            <div class="gameover-buttons">
+                <button class="menu-btn primary" onclick="game.restartGame()">
+                    <span class="btn-icon">🔄</span>
+                    Jogar Novamente
+                </button>
+                <button class="menu-btn" onclick="game.quitToMenu()">
+                    <span class="btn-icon">🏠</span>
+                    Menu Principal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen" style="display: none;">
+        <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Carregando Space Adventure...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/space-adventure.js"></script>
+</body>
+</html>

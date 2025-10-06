@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSwipe: Energia Renovável</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/eco-swipe.css" />
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <a href="games.html" class="back-button" aria-label="Voltar para jogos">⟵ Voltar</a>
+      <h1 class="game-title">EcoSwipe: Classifique Energias</h1>
+      <button id="instructionsBtn" class="help-btn" aria-haspopup="dialog" aria-controls="instructionsModal" aria-label="Abrir instruções">📖 Como Jogar</button>
+    </header>
+
+    <section class="game-stats" aria-label="Estatísticas do jogo">
+      <div class="stat"><span>Nível:</span> <span id="levelValue">1</span></div>
+      <div class="stat"><span>Progresso:</span> <span id="progressValue">0/0</span></div>
+      <div class="stat"><span>Pontos:</span> <span id="scoreValue">0</span></div>
+      <div class="stat"><span>Vidas:</span> <span id="livesValue">3</span></div>
+      <div class="stat"><span>Tempo:</span> <span id="timeValue">60s</span></div>
+      <div class="stat"><span>Combo:</span> <span id="comboValue">x1</span></div>
+    </section>
+
+    <section class="meters" aria-label="Indicadores de progresso e tempo">
+      <div class="meter" id="progressMeter" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100" aria-label="Progresso do nível">
+        <span class="meter-label">Progresso</span>
+        <div class="meter-rail"><div class="meter-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+      <div class="meter" id="timeMeter" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100" aria-label="Tempo restante">
+        <span class="meter-label">Tempo</span>
+        <div class="meter-rail"><div class="meter-fill time ok" id="timeFill" style="width:100%"></div></div>
+      </div>
+    </section>
+
+    <section class="targets" aria-label="Alvos">
+      <div class="target target-left" id="targetLeft" aria-label="Alvo Esquerda">
+        <div class="target-icon">⬅️</div>
+        <div class="target-label">Renovável</div>
+      </div>
+      <div class="target target-right" id="targetRight" aria-label="Alvo Direita">
+        <div class="target-icon">➡️</div>
+        <div class="target-label">Não Renovável</div>
+      </div>
+    </section>
+
+    <main class="game-area" aria-label="Área do jogo">
+      <div class="stack" id="cardStack" aria-live="polite" aria-atomic="true">
+        <!-- Cartas geradas pelo JS -->
+      </div>
+      <div class="controls">
+        <button id="startButton" class="start-button">Começar!</button>
+      </div>
+      <div class="feedback-area" aria-live="polite">
+        <div id="feedbackMessage" class="feedback-message"></div>
+      </div>
+    </main>
+
+    <!-- Modal de Instruções -->
+    <div id="instructionsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="instructionsTitle" hidden>
+      <div class="modal-backdrop" id="instructionsBackdrop"></div>
+      <div class="modal-content">
+        <button class="close-btn" id="closeInstructions" aria-label="Fechar">✖</button>
+        <h2 id="instructionsTitle">📖 Como Jogar — EcoSwipe</h2>
+        <div class="modal-body">
+          <h3>Objetivo</h3>
+          <p>Classifique cada carta de energia: envie <strong>Renovável</strong> para a <strong>Esquerda</strong> e <strong>Não Renovável</strong> para a <strong>Direita</strong>.</p>
+          <h3>Controles</h3>
+          <ul>
+            <li>Mouse/Toque: arraste a carta para o lado desejado e solte para confirmar.</li>
+            <li>Teclado: ←/A empurra para a esquerda, →/D empurra para a direita.</li>
+            <li>Enter/Espaço: confirma se já passou do limiar; caso contrário, reseta.</li>
+            <li>Esc: cancela o empurrão e volta a carta para o centro.</li>
+          </ul>
+          <h3>Pontuação e Combo</h3>
+          <ul>
+            <li>+10 pontos por acerto, multiplicados pelo <em>combo</em>.</li>
+            <li>Combo aumenta a cada acerto consecutivo e é resetado ao errar.</li>
+          </ul>
+          <h3>Progresso e Níveis</h3>
+          <ul>
+            <li>Barra de <strong>Progresso</strong> mostra quantos acertos faltam para subir de nível.</li>
+            <li>Ao atingir a meta, você avança de nível e o baralho é atualizado.</li>
+          </ul>
+          <h3>Tempo e Vidas</h3>
+          <ul>
+            <li>Barra de <strong>Tempo</strong> reduz a cada segundo; cuidado ao ficar <em>amarela</em> ou <em>vermelha</em>.</li>
+            <li>Você começa com 3 vidas; ao zerar, o jogo termina.</li>
+          </ul>
+          <h3>Dicas</h3>
+          <ul>
+            <li>Observe os ícones e nomes: 🌞 Solar, 🌬️ Eólica, 💧 Hidráulica, 🌱 Biomassa são renováveis.</li>
+            <li>🟤 Carvão, 🛢️ Petróleo, 🔥 Gás Natural e ☢️ Nuclear não são renováveis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio/audio-unified.js"></script>
+  <script src="js/eco-swipe.js"></script>
+</body>
+</html>

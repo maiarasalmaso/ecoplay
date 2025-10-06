@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSudoku - Sudoku de Energia Renovável</title>
+    <link rel="stylesheet" href="css/eco-sudoku.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Elementos flutuantes de fundo -->
+    <div class="floating-elements">
+        <div class="floating-emoji">☀️</div>
+        <div class="floating-emoji">🌬️</div>
+        <div class="floating-emoji">💧</div>
+        <div class="floating-emoji">🌊</div>
+        <div class="floating-emoji">🌱</div>
+        <div class="floating-emoji">⚡</div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header class="game-header">
+        <div class="header-content">
+            <h1 class="game-title">🧩 EcoSudoku</h1>
+            <p class="game-subtitle">Sudoku com Energia Renovável</p>
+            <button class="back-btn" onclick="game.goBackToGames()">
+                ← Voltar aos Jogos
+            </button>
+        </div>
+    </header>
+
+    <!-- Tela do Menu Principal -->
+    <div id="menu-screen" class="screen active">
+        <div class="menu-container">
+            <div class="menu-content">
+                <div class="game-logo">
+                    <div class="logo-emoji">🧩</div>
+                    <h2>EcoSudoku</h2>
+                </div>
+                <p class="menu-description">
+                    Resolva quebra-cabeças de Sudoku usando emojis de energia renovável!
+                    Aprenda sobre sustentabilidade enquanto exercita sua mente!
+                </p>
+                <div class="menu-buttons">
+                    <button class="menu-btn primary" onclick="game.startGame()">
+                        <span class="btn-icon">🎮</span>
+                        Jogar
+                    </button>
+                    <button class="menu-btn" onclick="game.showInstructions()">
+                        <span class="btn-icon">📖</span>
+                        Como Jogar
+                    </button>
+                    <button class="menu-btn" onclick="game.showEnergyGuide()">
+                        <span class="btn-icon">⚡</span>
+                        Guia de Energia
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Instruções -->
+    <div id="instructions-screen" class="screen">
+        <div class="instructions-container">
+            <h2>📖 Como Jogar</h2>
+            <div class="instructions-content">
+                <div class="instruction-item">
+                    <span class="instruction-icon">🎯</span>
+                    <div class="instruction-text">
+                        <h3>Objetivo</h3>
+                        <p>Preencha todo o tabuleiro 6x6 com emojis de energia renovável!</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">📏</span>
+                    <div class="instruction-text">
+                        <h3>Regras</h3>
+                        <p>Cada linha, coluna e quadrante 2x3 deve conter todos os 6 tipos de energia sem repetir!</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">🖱️</span>
+                    <div class="instruction-text">
+                        <h3>Como Jogar</h3>
+                        <p>Clique em uma célula vazia e depois no emoji que deseja colocar. Clique nos emojis para aprender sobre cada energia!</p>
+                    </div>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">🔄</span>
+                    <div class="instruction-text">
+                        <h3>Reiniciar</h3>
+                        <p>Use o botão "Reiniciar" para apagar tudo e começar novamente!</p>
+                    </div>
+                </div>
+            </div>
+            <button class="back-to-menu-btn" onclick="game.showMenu()">Voltar ao Menu</button>
+        </div>
+    </div>
+
+    <!-- Tela do Guia de Energia -->
+    <div id="energy-guide-screen" class="screen">
+        <div class="energy-guide-container">
+            <h2>⚡ Guia de Energia Renovável</h2>
+            <div class="energy-grid">
+                <div class="energy-card" data-energy="solar">
+                    <div class="energy-emoji">☀️</div>
+                    <h3>Energia Solar</h3>
+                    <p>Energia limpa do sol através de painéis solares!</p>
+                </div>
+                <div class="energy-card" data-energy="wind">
+                    <div class="energy-emoji">🌬️</div>
+                    <h3>Energia Eólica</h3>
+                    <p>Energia do vento através de turbinas eólicas!</p>
+                </div>
+                <div class="energy-card" data-energy="hydro">
+                    <div class="energy-emoji">💧</div>
+                    <h3>Energia Hidrelétrica</h3>
+                    <p>Energia da água em movimento através de usinas!</p>
+                </div>
+                <div class="energy-card" data-energy="wave">
+                    <div class="energy-emoji">🌊</div>
+                    <h3>Energia das Ondas</h3>
+                    <p>Energia das ondas do mar através de geradores!</p>
+                </div>
+                <div class="energy-card" data-energy="bio">
+                    <div class="energy-emoji">🌱</div>
+                    <h3>Biomassa</h3>
+                    <p>Energia de materiais orgânicos como plantas!</p>
+                </div>
+                <div class="energy-card" data-energy="geo">
+                    <div class="energy-emoji">⚡</div>
+                    <h3>Energia Geotérmica</h3>
+                    <p>Energia do calor interno da Terra!</p>
+                </div>
+            </div>
+            <button class="back-to-menu-btn" onclick="game.showMenu()">Voltar ao Menu</button>
+        </div>
+    </div>
+
+    <!-- Tela do Jogo -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <!-- Painel de Controles -->
+            <div class="game-controls">
+                <div class="game-info">
+                    <div class="timer">
+                        <span class="timer-icon">⏱️</span>
+                        <span id="timer-display">00:00</span>
+                    </div>
+                    <div class="difficulty">
+                        <span class="difficulty-icon">🎯</span>
+                        <span id="difficulty-display">Médio</span>
+                    </div>
+                </div>
+                <div class="control-buttons">
+                    <button class="control-btn" onclick="game.resetGame()">
+                        <span class="btn-icon">🔄</span>
+                        Reiniciar
+                    </button>
+                    <button class="control-btn" onclick="game.showMenu()">
+                        <span class="btn-icon">🏠</span>
+                        Menu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabuleiro do Sudoku -->
+            <div class="sudoku-container">
+                <div id="sudoku-board" class="sudoku-board">
+                    <!-- Células serão geradas dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Painel de Seleção de Emojis -->
+            <div class="emoji-selector">
+                <h3>Selecione uma Energia:</h3>
+                <div class="emoji-grid">
+                    <button class="emoji-btn" data-emoji="☀️" data-energy="solar">
+                        <span class="emoji">☀️</span>
+                        <span class="energy-name">Solar</span>
+                    </button>
+                    <button class="emoji-btn" data-emoji="🌬️" data-energy="wind">
+                        <span class="emoji">🌬️</span>
+                        <span class="energy-name">Eólica</span>
+                    </button>
+                    <button class="emoji-btn" data-emoji="💧" data-energy="hydro">
+                        <span class="emoji">💧</span>
+                        <span class="energy-name">Hidrelétrica</span>
+                    </button>
+                    <button class="emoji-btn" data-emoji="🌊" data-energy="wave">
+                        <span class="emoji">🌊</span>
+                        <span class="energy-name">Ondas</span>
+                    </button>
+                    <button class="emoji-btn" data-emoji="🌱" data-energy="bio">
+                        <span class="emoji">🌱</span>
+                        <span class="energy-name">Biomassa</span>
+                    </button>
+                    <button class="emoji-btn" data-emoji="⚡" data-energy="geo">
+                        <span class="emoji">⚡</span>
+                        <span class="energy-name">Geotérmica</span>
+                    </button>
+                </div>
+                <button class="emoji-btn erase-btn" data-emoji="" data-energy="erase">
+                    <span class="emoji">🗑️</span>
+                    <span class="energy-name">Apagar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Informações sobre Energia -->
+    <div id="energy-info-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="game.closeEnergyModal()">&times;</span>
+            <div class="modal-header">
+                <div id="modal-emoji" class="modal-emoji">☀️</div>
+                <h2 id="modal-title">Energia Solar</h2>
+            </div>
+            <div class="modal-body">
+                <p id="modal-description">Descrição da energia renovável...</p>
+                <div class="modal-facts">
+                    <h3>Curiosidades:</h3>
+                    <ul id="modal-facts-list">
+                        <li>Fato interessante sobre a energia</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Vitória -->
+    <div id="victory-modal" class="modal">
+        <div class="modal-content victory-content">
+            <div class="victory-animation">
+                <div class="victory-emoji">🎉</div>
+                <h2>Parabéns!</h2>
+                <p>Você completou o EcoSudoku!</p>
+                <div class="victory-stats">
+                    <div class="stat">
+                        <span class="stat-icon">⏱️</span>
+                        <span id="final-time">00:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">🌱</span>
+                        <span>Energia Renovável Aprendida!</span>
+                    </div>
+                </div>
+                <div class="victory-buttons">
+                    <button class="victory-btn primary" onclick="game.startGame()">
+                        <span class="btn-icon">🔄</span>
+                        Jogar Novamente
+                    </button>
+                    <button class="victory-btn" onclick="game.showMenu()">
+                        <span class="btn-icon">🏠</span>
+                        Menu Principal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/eco-sudoku.js"></script>
+</body>
+</html>

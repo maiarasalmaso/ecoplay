@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>EcoPlay - Jogos Educativos Sustentáveis</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo-container">
+                <div class="logo">
+                    <svg width="50" height="50" viewBox="0 0 50 50" class="logo-icon">
+                        <circle cx="25" cy="25" r="20" fill="#4CAF50" stroke="#2196F3" stroke-width="2"/>
+                        <path d="M15 25 L22 32 L35 18" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <circle cx="35" cy="15" r="3" fill="#FFD700"/>
+                        <path d="M32 12 L38 12 M35 9 L35 15" stroke="#FFD700" stroke-width="2"/>
+                    </svg>
+                    <span class="logo-text">EcoPlay</span>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Início</a>
+                <a href="games.html" class="nav-link">Explorar Jogos</a>
+
+                <a href="#about" class="nav-link">Sobre</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Bem-vindos ao <span class="highlight">EcoPlay</span>!
+                </h1>
+                <p class="hero-subtitle">
+                    Aprenda sobre sustentabilidade e energia renovável de forma divertida!
+                </p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌱</div>
+                        <span>Ecológico</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎮</div>
+                        <span>Divertido</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🧠</div>
+                        <span>Educativo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="floating-elements">
+                    <div class="floating-item solar-panel">☀️</div>
+                    <div class="floating-item wind-turbine">💨</div>
+                    <div class="floating-item leaf">🍃</div>
+                    <div class="floating-item recycle">♻️</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="games" class="games-section">
+            <div class="container">
+                <h2 class="section-title">Escolha seu Jogo!</h2>
+                <div class="games-grid">
+                    <div class="game-card explore-games">
+                        <div class="game-icon">
+                            <svg width="80" height="80" viewBox="0 0 80 80">
+                                <circle cx="40" cy="40" r="35" fill="#9C27B0" opacity="0.2"/>
+                                <circle cx="40" cy="40" r="25" fill="#9C27B0"/>
+                                <rect x="25" y="30" width="30" height="20" fill="white" rx="2"/>
+                                <rect x="28" y="33" width="6" height="3" fill="#9C27B0"/>
+                                <rect x="36" y="33" width="6" height="3" fill="#9C27B0"/>
+                                <rect x="44" y="33" width="6" height="3" fill="#9C27B0"/>
+                                <rect x="28" y="38" width="6" height="3" fill="#9C27B0"/>
+                                <rect x="36" y="38" width="6" height="3" fill="#9C27B0"/>
+                                <rect x="44" y="38" width="6" height="3" fill="#9C27B0"/>
+                                <rect x="28" y="43" width="6" height="3" fill="#9C27B0"/>
+                                <rect x="36" y="43" width="6" height="3" fill="#9C27B0"/>
+                                <rect x="44" y="43" width="6" height="3" fill="#9C27B0"/>
+                                <circle cx="65" cy="15" r="6" fill="#FFD700"/>
+                                <path d="M62 12 L68 12 M65 9 L65 15" stroke="#FF9800" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <h3 class="game-title">Explorar Jogos</h3>
+                        <p class="game-description">
+                            Navegue por todos os jogos organizados por categoria e dificuldade!
+                        </p>
+                        <button class="play-button" onclick="goToGamesExplorer()">
+                            <span>🔍 Explorar!</span>
+                            <div class="button-glow"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="section-title">Sobre o EcoPlay</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <div class="project-info">
+                            <h3 class="project-title">🎓 Projeto de Extensão Universitária</h3>
+                            <p class="project-description">
+                                Este projeto é uma iniciativa de extensão da <strong>Universidade Tecnológica Federal do Paraná (UTFPR)</strong>, 
+                                voltado para a elaboração de jogos interativos sobre energia renovável para crianças de 6 a 10 anos.
+                            </p>
+                            <div class="project-team">
+                                <p><strong>Desenvolvimento da Plataforma:</strong> Maiara de Souza Salmaso</p>
+                                <p><strong>Orientação:</strong> Professora Dra. Larissa Maria Fernandes Gatti</p>
+                                <p><strong>Instituição:</strong> Universidade Tecnológica Federal do Paraná</p>
+                            </div>
+                        </div>
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <span class="feature-emoji">🌍</span>
+                                <span>Consciência Ambiental</span>
+                            </div>
+                            <div class="about-feature">
+                                <span class="feature-emoji">⚡</span>
+                                <span>Energia Renovável</span>
+                            </div>
+                            <div class="about-feature">
+                                <span class="feature-emoji">🎯</span>
+                                <span>Aprendizado Lúdico</span>
+                            </div>
+                            <div class="about-feature">
+                                <span class="feature-emoji">🎓</span>
+                                <span>Projeto Universitário</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 EcoPlay - Educação Sustentável para Crianças</p>
+            <p class="footer-university">Projeto de Extensão - Universidade Tecnológica Federal do Paraná (UTFPR)</p>
+            <p class="footer-developer">Desenvolvimento: Maiara de Souza Salmaso</p>
+            <p class="footer-advisor">Orientação: Profa. Dra. Larissa Maria Fernandes Gatti</p>
+        </div>
+    </footer>
+
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

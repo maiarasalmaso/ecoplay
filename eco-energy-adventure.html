@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoEnergy Adventure - Aventura da Energia Renovável</title>
+    <link rel="stylesheet" href="css/eco-energy-adventure.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Tela do Menu Principal -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">🧭 EcoEnergy Adventure</h1>
+                <p class="game-subtitle">Colete energia renovável e salve o planeta!</p>
+                
+                <div class="menu-buttons">
+                    <button id="start-btn" class="menu-btn primary">🚀 Iniciar Jogo</button>
+                    <button id="instructions-btn" class="menu-btn">📖 Como Jogar</button>
+                    <button id="audio-toggle" class="menu-btn">🔊 Som: ON</button>
+                </div>
+                
+                <div class="energy-icons">
+                    <div class="energy-icon solar">☀️</div>
+                    <div class="energy-icon wind">💨</div>
+                    <div class="energy-icon hydro">💧</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Instruções -->
+        <div id="instructions" class="screen">
+            <div class="instructions-content">
+                <h2>🎮 Como Jogar</h2>
+                <div class="instructions-grid">
+                    <div class="instruction-item">
+                        <span class="instruction-icon">⬅️➡️</span>
+                        <p>Use as setas para mover</p>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">⬆️</span>
+                        <p>Seta para cima para pular</p>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">☀️💨💧</span>
+                        <p>Colete energia renovável</p>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">🏭💀</span>
+                        <p>Evite poluição e obstáculos</p>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">⚡</span>
+                        <p>Colete power-ups especiais</p>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="instruction-icon">🌍</span>
+                        <p>Salve o planeta!</p>
+                    </div>
+                </div>
+                <button id="back-to-menu" class="menu-btn">⬅️ Voltar</button>
+            </div>
+        </div>
+
+        <!-- Área do Jogo -->
+        <div id="game-area" class="screen">
+            <div id="game-hud">
+                <div class="hud-left">
+                    <div class="hud-item">
+                        <span class="hud-label">Energia:</span>
+                        <span id="energy-score">0</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">Nível:</span>
+                        <span id="current-level">1</span>
+                    </div>
+                </div>
+                <div class="hud-center">
+                    <div id="planet-health">
+                        <span class="hud-label">Saúde do Planeta:</span>
+                        <div class="health-bar">
+                            <div id="health-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hud-right">
+                    <div class="hud-item">
+                        <span class="hud-label">Vidas:</span>
+                        <span id="lives-count">3</span>
+                    </div>
+                    <button id="pause-btn" class="hud-btn">⏸️</button>
+                </div>
+            </div>
+
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Controles Touch para Mobile -->
+            <div id="touch-controls">
+                <div class="touch-left">
+                    <button class="touch-btn" data-action="left">⬅️</button>
+                    <button class="touch-btn" data-action="right">➡️</button>
+                </div>
+                <div class="touch-right">
+                    <button class="touch-btn jump-btn" data-action="jump">⬆️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Pergunta -->
+        <div id="question-screen" class="screen">
+            <div class="question-content">
+                <h3 id="question-title">Pergunta sobre Energia Renovável</h3>
+                <p id="question-text"></p>
+                <div id="question-options" class="options-grid">
+                    <!-- Opções serão inseridas dinamicamente -->
+                </div>
+                <div id="question-feedback" class="feedback hidden">
+                    <p id="feedback-text"></p>
+                    <button id="continue-btn" class="menu-btn">Continuar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Pausa -->
+        <div id="pause-screen" class="screen">
+            <div class="pause-content">
+                <h2>⏸️ Jogo Pausado</h2>
+                <div class="pause-buttons">
+                    <button id="resume-btn" class="menu-btn primary">▶️ Continuar</button>
+                    <button id="restart-btn" class="menu-btn">🔄 Reiniciar</button>
+                    <button id="menu-btn" class="menu-btn">🏠 Menu Principal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Game Over -->
+        <div id="game-over" class="screen">
+            <div class="game-over-content">
+                <h2 id="game-over-title">🌍 Missão Completa!</h2>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Energia Coletada:</span>
+                        <span id="final-energy">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Nível Alcançado:</span>
+                        <span id="final-level">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Planeta Salvo:</span>
+                        <span id="planet-status">Sim! 🌱</span>
+                    </div>
+                </div>
+                <div class="game-over-buttons">
+                    <button id="play-again-btn" class="menu-btn primary">🔄 Jogar Novamente</button>
+                    <button id="main-menu-btn" class="menu-btn">🏠 Menu Principal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Carregamento -->
+        <div id="loading-screen" class="screen">
+            <div class="loading-content">
+                <h2>🌱 Carregando EcoEnergy Adventure...</h2>
+                <div class="loading-bar">
+                    <div class="loading-fill"></div>
+                </div>
+                <p class="loading-tip">Dica: Colete energia solar durante o dia para bônus extra!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema de Áudio Unificado -->
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    
+    <!-- Script do Jogo -->
+    <script src="js/eco-energy-adventure.js"></script>
+</body>
+</html>

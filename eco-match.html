@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 EcoMatch - Energia Renovável | EcoPlay</title>
+    <link rel="stylesheet" href="css/eco-match.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🌟 EcoMatch</h1>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">🏠 Início</a>
+                    <a href="games.html" class="nav-link">🎮 Jogos</a>
+                    <button class="nav-btn" id="help-btn">❓ Ajuda</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Game Container -->
+    <main class="game-container">
+        <!-- Game Header -->
+        <div class="game-header">
+            <div class="game-info">
+                <h2>🌟 Conecte as Energias Renováveis!</h2>
+                <p class="game-description">Arraste cada fonte de energia para o lugar correto e aprenda sobre energia limpa!</p>
+            </div>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-value" id="score">0</span>
+                    <span class="stat-label">Pontos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-value" id="matches">0</span>
+                    <span class="stat-label">Acertos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">⏱️</span>
+                    <span class="stat-value" id="timer">60</span>
+                    <span class="stat-label">Tempo</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="game-board">
+            <div class="board-section">
+                <h3>🌱 Energias Renováveis</h3>
+                <div class="sources-container" id="sources-container">
+                    <!-- Fontes de energia serão criadas dinamicamente -->
+                </div>
+            </div>
+            
+            <div class="board-section">
+                <h3>⚙️ Equipamentos</h3>
+                <div class="targets-container" id="targets-container">
+                    <!-- Equipamentos serão criados dinamicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Seletor de Dificuldade -->
+        <div class="difficulty-selector">
+            <h3>🎯 Escolha a Dificuldade:</h3>
+            <div class="difficulty-options">
+                <button class="difficulty-btn active" data-level="facil">
+                    <span class="difficulty-icon">🌱</span>
+                    <div class="difficulty-info">
+                        <div class="difficulty-name">Fácil</div>
+                        <div class="difficulty-desc">3 pares • 90s</div>
+                    </div>
+                </button>
+                <button class="difficulty-btn" data-level="medio">
+                    <span class="difficulty-icon">🌿</span>
+                    <div class="difficulty-info">
+                        <div class="difficulty-name">Médio</div>
+                        <div class="difficulty-desc">4 pares • 75s</div>
+                    </div>
+                </button>
+                <button class="difficulty-btn" data-level="dificil">
+                    <span class="difficulty-icon">🌳</span>
+                    <div class="difficulty-info">
+                        <div class="difficulty-name">Difícil</div>
+                        <div class="difficulty-desc">6 pares • 60s</div>
+                    </div>
+                </button>
+                <button class="difficulty-btn locked" data-level="expert">
+                    <span class="difficulty-icon">🏆</span>
+                    <div class="difficulty-info">
+                        <div class="difficulty-name">Expert</div>
+                        <div class="difficulty-desc">8 pares • 45s</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Controles de Áudio -->
+        <div class="audio-controls">
+            <h3>🔊 Controles de Áudio</h3>
+            <div class="audio-section">
+                <div class="volume-control">
+                    <label for="music-volume">🎵 Música:</label>
+                    <input type="range" id="music-volume" min="0" max="100" value="30">
+                    <button id="toggle-music" class="audio-toggle">🔊</button>
+                </div>
+                <div class="volume-control">
+                    <label for="sfx-volume">🔔 Efeitos:</label>
+                    <input type="range" id="sfx-volume" min="0" max="100" value="70">
+                    <button id="toggle-sfx" class="audio-toggle">🔊</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <button id="start-btn" class="btn btn-primary">
+                <span class="btn-icon">🚀</span>
+                Iniciar Jogo
+            </button>
+            <button id="restart-btn" class="btn btn-secondary" style="display: none;">
+                <span class="btn-icon">🔄</span>
+                Reiniciar
+            </button>
+            <button id="hint-btn" class="btn btn-info">
+                <span class="btn-icon">💡</span>
+                Dica
+            </button>
+            <button id="help-btn" class="btn btn-help">
+                <span class="btn-icon">❓</span>
+                Ajuda
+            </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="progress-text">Complete todas as conexões para ganhar!</p>
+        </div>
+    </main>
+
+    <!-- Game Over Modal -->
+    <div class="modal" id="game-over-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">🎉 Parabéns!</h3>
+            </div>
+            <div class="modal-body">
+                <div class="final-score">
+                    <span class="score-label">Sua Pontuação:</span>
+                    <span class="score-value" id="final-score">0</span>
+                </div>
+                <div class="achievements" id="achievements">
+                    <!-- Achievements will be added here -->
+                </div>
+                <p id="modal-message">Você aprendeu muito sobre energia renovável!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="play-again-btn">🔄 Jogar Novamente</button>
+                <button class="btn btn-secondary" id="close-modal-btn">✖️ Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="help-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>❓ Como Jogar</h3>
+            </div>
+            <div class="modal-body">
+                <div class="help-content">
+                    <div class="help-section">
+                        <h3>🎯 Objetivo</h3>
+                        <p>Conecte cada tipo de energia renovável ao equipamento correto!</p>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h3>🎮 Como Jogar</h3>
+                        <ul>
+                            <li>Arraste as energias renováveis da esquerda</li>
+                            <li>Solte-as nos equipamentos corretos da direita</li>
+                            <li>Cada energia precisa do equipamento certo!</li>
+                            <li>Complete todas as combinações antes do tempo acabar</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h3>🌟 Combinações Corretas</h3>
+                        <ul>
+                            <li>☀️ Energia Solar → 🔆 Painel Solar</li>
+                            <li>💨 Energia Eólica → 🌪️ Turbina Eólica</li>
+                            <li>💧 Energia Hidrelétrica → 🏗️ Usina Hidrelétrica</li>
+                            <li>🌋 Energia Geotérmica → 🏭 Usina Geotérmica</li>
+                            <li>🌿 Biomassa → 🏭 Usina de Biomassa</li>
+                            <li>🌊 Energia Maremotriz → ⚙️ Gerador Maremotriz</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="close-help-btn">✅ Entendi!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Messages -->
+    <div class="feedback-container" id="feedback-container">
+        <!-- Feedback messages will appear here -->
+    </div>
+
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/eco-match.js"></script>
+</body>
+</html>

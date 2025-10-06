@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMath - Energia Renovável</title>
+    <link rel="stylesheet" href="css/eco-math.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-content">
+                <h1>🌱 EcoMath 🔋</h1>
+                <p>Aprenda matemática com energia renovável!</p>
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Nível:</span>
+                        <span id="currentLevel">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Pontos:</span>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Energia:</span>
+                        <span id="energy">100</span>⚡
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Area -->
+        <main class="game-main">
+            <!-- Welcome Screen -->
+            <div id="welcomeScreen" class="screen active">
+                <div class="welcome-content">
+                    <h2>🌟 Bem-vindo ao EcoMath! 🌟</h2>
+                    <p>Resolva problemas matemáticos e ajude a gerar energia limpa para o planeta!</p>
+                    <div class="energy-sources">
+                        <div class="energy-source">
+                            <div class="energy-icon">☀️</div>
+                            <span>Solar</span>
+                        </div>
+                        <div class="energy-source">
+                            <div class="energy-icon">💨</div>
+                            <span>Eólica</span>
+                        </div>
+                        <div class="energy-source">
+                            <div class="energy-icon">💧</div>
+                            <span>Hidrelétrica</span>
+                        </div>
+                    </div>
+                    <button id="startGame" class="btn btn-primary">🚀 Começar Aventura!</button>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="gameScreen" class="screen">
+                <div class="game-content">
+                    <!-- Problem Area -->
+                    <div class="problem-area">
+                        <div class="problem-header">
+                            <h3 id="problemTitle">Problema de Energia Solar</h3>
+                            <div class="energy-type" id="energyType">
+                                <span class="energy-icon" id="energyIcon">☀️</span>
+                                <span id="energyName">Solar</span>
+                            </div>
+                        </div>
+                        
+                        <div class="problem-content">
+                            <div class="problem-text" id="problemText">
+                                Uma fazenda solar tem 12 painéis solares. Cada painel gera 5 kW de energia por hora. 
+                                Quantos kW de energia são gerados em 1 hora?
+                            </div>
+                            
+                            <div class="visual-aid" id="visualAid">
+                                <!-- Representação visual será gerada dinamicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Answer Area -->
+                    <div class="answer-area">
+                        <div class="answer-options" id="answerOptions">
+                            <!-- Opções de resposta serão geradas dinamicamente -->
+                        </div>
+                        
+                        <div class="calculation-area">
+                            <h4>💭 Área de Cálculo</h4>
+                            <textarea id="calculationNotes" placeholder="Faça seus cálculos aqui..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <div class="progress-label">Progresso do Nível</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="currentProblem">1</span> / <span id="totalProblems">5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="resultsScreen" class="screen">
+                <div class="results-content">
+                    <h2 id="resultsTitle">🎉 Parabéns!</h2>
+                    <div class="results-stats">
+                        <div class="result-stat">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="finalScore">0</span>
+                                <span class="stat-label">Pontos Totais</span>
+                            </div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="stat-icon">⚡</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="energyGenerated">0</span>
+                                <span class="stat-label">kW Gerados</span>
+                            </div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="stat-icon">🌱</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="co2Saved">0</span>
+                                <span class="stat-label">kg CO₂ Economizados</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement" id="achievement">
+                        <div class="achievement-icon">🌟</div>
+                        <div class="achievement-text">
+                            <h3>Conquista Desbloqueada!</h3>
+                            <p id="achievementText">Especialista em Energia Solar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button id="nextLevel" class="btn btn-primary">➡️ Próximo Nível</button>
+                        <button id="playAgain" class="btn btn-secondary">🔄 Jogar Novamente</button>
+                        <button id="backToMenu" class="btn btn-tertiary">🏠 Menu Principal</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOver" class="screen">
+                <div class="results-content game-over-content">
+                    <h2 class="game-over-title">😞 Fim de Jogo</h2>
+                    <div class="game-over-icon">⚡💔</div>
+                    
+                    <div class="game-over-reason">
+                        <p id="gameOverReason">Sua energia acabou! Você precisa acertar mais problemas para gerar energia renovável.</p>
+                    </div>
+                    
+                    <div class="game-over-stats">
+                        <div class="result-stat">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="gameOverScore">0</span>
+                                <span class="stat-label">Pontos Obtidos</span>
+                            </div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="gameOverAccuracy">0%</span>
+                                <span class="stat-label">Precisão</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-over-tips">
+                        <h3>💡 Dicas para Melhorar:</h3>
+                        <ul>
+                            <li>📚 Revise os conceitos de energia renovável</li>
+                            <li>🧮 Pratique mais problemas de matemática</li>
+                            <li>⚡ Lembre-se: acertos geram energia, erros consomem!</li>
+                            <li>🎯 Mire em pelo menos 40% de precisão</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button id="tryAgain" class="btn btn-primary">🔄 Tentar Novamente</button>
+                        <button id="backToMenuGameOver" class="btn btn-tertiary">🏠 Menu Principal</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Feedback Modal -->
+        <div id="feedbackModal" class="modal">
+            <div class="modal-content">
+                <div class="feedback-content">
+                    <div class="feedback-icon" id="feedbackIcon">✅</div>
+                    <h3 id="feedbackTitle">Correto!</h3>
+                    <p id="feedbackMessage">Excelente! Você gerou 60 kW de energia limpa!</p>
+                    <div class="feedback-explanation" id="feedbackExplanation">
+                        12 painéis × 5 kW = 60 kW de energia solar
+                    </div>
+                    <button id="continueFeedback" class="btn btn-primary">Continuar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div id="helpModal" class="modal">
+            <div class="modal-content">
+                <div class="help-content">
+                    <h3>🤔 Precisa de Ajuda?</h3>
+                    <div class="help-tips">
+                        <div class="tip">
+                            <h4>💡 Dica de Multiplicação:</h4>
+                            <p>Para multiplicar, some o mesmo número várias vezes!</p>
+                            <p>Exemplo: 3 × 4 = 3 + 3 + 3 + 3 = 12</p>
+                        </div>
+                        <div class="tip">
+                            <h4>🔋 Energia Renovável:</h4>
+                            <p>Energia que vem de fontes naturais que se renovam!</p>
+                            <ul>
+                                <li>☀️ Solar: do sol</li>
+                                <li>💨 Eólica: do vento</li>
+                                <li>💧 Hidrelétrica: da água</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button id="closeHelp" class="btn btn-primary">Entendi!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="game-controls">
+            <button id="helpBtn" class="control-btn">❓ Ajuda</button>
+            <button id="audioToggle" class="control-btn">🔊 Som</button>
+            <button id="pauseBtn" class="control-btn">⏸️ Pausar</button>
+        </div>
+    </div>
+
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/eco-math.js"></script>
+</body>
+</html>

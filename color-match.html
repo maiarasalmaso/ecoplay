@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 EcoCores - EcoPlay</title>
+    <link rel="stylesheet" href="css/color-match.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header do Jogo -->
+        <header class="game-header">
+            <button class="back-button" onclick="goBack()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Voltar
+            </button>
+            <h1 class="game-title">🌈 EcoCores</h1>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Nível:</span>
+                    <span class="stat-value" id="levelValue">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Pontos:</span>
+                    <span class="stat-value" id="scoreValue">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Vidas:</span>
+                    <span class="stat-value" id="livesValue">❤️❤️❤️</span>
+                </div>
+                <div class="stat-item timer-display">
+                    <span class="stat-label">Tempo:</span>
+                    <span class="stat-value" id="timerValue">30</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Área de Instruções -->
+        <div class="instructions-panel" id="instructionsPanel">
+            <div class="instructions-content">
+                <h2>🎯 Como Jogar</h2>
+                <p>Arraste cada fonte de energia para sua cor correspondente!</p>
+                <div class="instruction-examples">
+                    <div class="example-item">
+                        <span class="example-icon">☀️</span>
+                        <span class="example-text">Sol = Amarelo</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="example-icon">💨</span>
+                        <span class="example-text">Vento = Azul</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="example-icon">💧</span>
+                        <span class="example-text">Água = Azul Claro</span>
+                    </div>
+                </div>
+                <div class="memory-controls">
+                    <label class="memory-toggle">
+                        <input type="checkbox" id="memoryModeToggle">
+                        Modo Memória (mostrar só a cor)
+                    </label>
+                    <div class="memory-hint">Oculta ícones e nomes nas zonas para treinar a memória.</div>
+                </div>
+                <button class="start-button" onclick="startGame()">🚀 Começar!</button>
+            </div>
+        </div>
+
+        <!-- Área do Jogo -->
+        <div class="game-area" id="gameArea" style="display: none;">
+            <!-- Zonas de Cores -->
+            <div class="color-zones">
+                <div class="color-zone yellow-zone" data-color="yellow" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <div class="zone-label">Amarelo</div>
+                    <div class="zone-icon">🌞</div>
+                </div>
+                <div class="color-zone blue-zone" data-color="blue" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <div class="zone-label">Azul</div>
+                    <div class="zone-icon">💨</div>
+                </div>
+                <div class="color-zone light-blue-zone" data-color="lightblue" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <div class="zone-label">Azul Claro</div>
+                    <div class="zone-icon">💧</div>
+                </div>
+                <div class="color-zone green-zone" data-color="green" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <div class="zone-label">Verde</div>
+                    <div class="zone-icon">🌱</div>
+                </div>
+            </div>
+
+            <!-- Fontes de Energia Arrastáveis -->
+            <div class="energy-sources" id="energySources">
+                <!-- Itens serão gerados dinamicamente pelo JavaScript -->
+            </div>
+
+            <!-- Feedback Visual -->
+            <div class="feedback-area" id="feedbackArea"></div>
+        </div>
+
+        <!-- Tela de Transição de Nível -->
+        <div class="level-transition" id="levelTransition" style="display: none;">
+            <div class="transition-content">
+                <h2 class="transition-title">🎯 Nível Completo!</h2>
+                <div class="level-info">
+                    <div class="current-level">Nível <span id="completedLevel">1</span></div>
+                    <div class="level-score">+<span id="levelBonus">0</span> pontos de bônus!</div>
+                </div>
+                <div class="next-level-preview">
+                    <h3>🚀 Próximo Nível: <span id="nextLevelNumber">2</span></h3>
+                    <p id="nextLevelDescription">Mais fontes de energia e menos tempo!</p>
+                </div>
+                <button class="continue-button" onclick="startNextLevel()">Continuar ➡️</button>
+            </div>
+        </div>
+
+        <!-- Tela de Game Over -->
+        <div class="game-over-screen" id="gameOverScreen" style="display: none;">
+            <div class="game-over-content">
+                <h2 class="game-over-title">💔 Game Over</h2>
+                <p class="game-over-message">Suas vidas acabaram, mas você aprendeu muito!</p>
+                <div class="final-stats">
+                    <div class="stat">Nível alcançado: <span id="finalLevel">1</span></div>
+                    <div class="stat">Pontuação final: <span id="gameOverScore">0</span></div>
+                    <div class="stat">Acertos: <span id="totalCorrect">0</span></div>
+                </div>
+                <div class="game-over-buttons">
+                    <button class="retry-button" onclick="resetGame()">🔄 Tentar Novamente</button>
+                    <button class="menu-button" onclick="goToMenu()">📋 Menu Principal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Vitória Final -->
+        <div class="victory-screen" id="victoryScreen" style="display: none;">
+            <div class="victory-content">
+                <h2 class="victory-title">🏆 Parabéns, Campeão!</h2>
+                <p class="victory-message">Você completou todos os níveis e se tornou um especialista em energia renovável!</p>
+                <div class="victory-score">
+                    <span>Pontuação final: </span>
+                    <span id="finalScore">0</span>
+                    <span> pontos!</span>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">🌟</div>
+                    <div class="badge-text">Mestre da Energia Verde</div>
+                </div>
+                <div class="victory-buttons">
+                    <button class="play-again-button" onclick="resetGame()">🔄 Jogar Novamente</button>
+                    <button class="menu-button" onclick="goToMenu()">📋 Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Efeitos de Partículas -->
+        <div class="particles-container" id="particlesContainer"></div>
+    </div>
+
+    <!-- JavaScript do Jogo -->
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/color-match.js"></script>
+</body>
+</html>

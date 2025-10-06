@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMemory - Jogo da Memória Energia Renovável</title>
+    <link rel="stylesheet" href="css/memory-game.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="game-header">
+            <button class="back-btn" onclick="window.location.href='games.html'">
+                ← Voltar aos Jogos
+            </button>
+            <h1>🌱 EcoMemory</h1>
+            <p>Jogo da Memória - Energia Renovável</p>
+        </header>
+
+        <!-- Game Stats -->
+        <div class="game-stats">
+            <div class="stat-item">
+                <span class="stat-label">Pontos:</span>
+                <span id="score" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Pares:</span>
+                <span id="pairs" class="stat-value">0/8</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Tempo:</span>
+                <span id="timer" class="stat-value">00:00</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Tentativas:</span>
+                <span id="attempts" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <button id="startBtn" class="btn btn-primary">Iniciar Jogo</button>
+            <button id="restartBtn" class="btn btn-secondary">Reiniciar</button>
+            <button id="helpBtn" class="btn btn-info">Como Jogar</button>
+            
+            <!-- Sound Controls -->
+            <div class="sound-controls">
+                <button id="muteBtn" class="btn btn-sound" title="Ativar/Desativar Som">🔊</button>
+                <div class="volume-control">
+                    <label for="volumeSlider">Volume:</label>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="70" class="volume-slider">
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div id="gameBoard" class="game-board">
+            <!-- Cards will be generated dynamically -->
+        </div>
+
+        <!-- Special Effects Overlay -->
+        <div id="effectsOverlay" class="effects-overlay hidden">
+            <div class="effect-content">
+                <div id="effectIcon" class="effect-icon"></div>
+                <div id="effectText" class="effect-text"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Modal -->
+        <div id="quizModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🎯 Quiz Energia Renovável</h3>
+                    <span id="closeQuiz" class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="quizQuestion" class="quiz-question"></div>
+                    <div id="quizOptions" class="quiz-options">
+                        <!-- Options will be generated dynamically -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div id="quizFeedback" class="quiz-feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div id="helpModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>📖 Como Jogar</h3>
+                    <span id="closeHelp" class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="help-section">
+                        <h4>🎯 Objetivo</h4>
+                        <p>Encontre todos os pares de cartas sobre energia renovável! O jogo possui 16 cartas normais (8 pares) e cartas especiais que tornam o jogo mais desafiador e divertido.</p>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h4>🎮 Como Jogar</h4>
+                        <ol>
+                            <li>Clique em duas cartas para virá-las</li>
+                            <li>Se formarem um par, elas permanecerão viradas</li>
+                            <li>Se não formarem par, elas voltarão para baixo</li>
+                            <li>Complete todos os pares para vencer!</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h4>🃏 Cartas Especiais</h4>
+                        <ul>
+                            <li><strong>💣 Bombas (4 cartas):</strong>
+                                <ul>
+                                    <li>Par de bombas: Embaralha todas as cartas</li>
+                                    <li>Bomba + carta normal: -50 pontos</li>
+                                    <li>Bomba + coringa: Efeitos se cancelam</li>
+                                </ul>
+                            </li>
+                            <li><strong>🎲 Curingas (4 cartas):</strong>
+                                <ul>
+                                    <li>Par de curingas: Reinicia o jogo completamente</li>
+                                    <li>Coringa + carta normal: +150 pontos, cartas voltam</li>
+                                    <li>Coringa + bomba: Efeitos se cancelam</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h4>📊 Sistema de Pontuação</h4>
+                        <ul>
+                            <li><strong>Par normal correto:</strong> +100 pontos</li>
+                            <li><strong>Erro (cartas diferentes):</strong> -10 pontos</li>
+                            <li><strong>Bomba + carta normal:</strong> -50 pontos</li>
+                            <li><strong>Coringa + carta normal:</strong> +150 pontos</li>
+                            <li><strong>Quiz correto:</strong> +50 pontos</li>
+                            <li><strong>Quiz incorreto:</strong> -25 pontos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h4>🎯 Sistema de Quiz</h4>
+                        <p>Após encontrar bombas, você pode receber ofertas de quiz para recuperar pontos perdidos. Responda corretamente para ganhar pontos extras!</p>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h4>🏆 Dicas para Pontuação Alta</h4>
+                        <ul>
+                            <li>Memorize as posições das cartas</li>
+                            <li>Evite as bombas quando possível</li>
+                            <li>Use os curingas estrategicamente</li>
+                            <li>Responda os quizzes corretamente</li>
+                            <li>Complete o jogo no menor tempo possível</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Complete Modal -->
+        <div id="gameCompleteModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🎉 Parabéns!</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="completion-stats">
+                        <p>Você completou o EcoMemory!</p>
+                        <div class="final-stats">
+                            <div class="final-stat">
+                                <span class="stat-label">Pontuação Final:</span>
+                                <span id="finalScore" class="stat-value">0</span>
+                            </div>
+                            <div class="final-stat">
+                                <span class="stat-label">Tempo Total:</span>
+                                <span id="finalTime" class="stat-value">00:00</span>
+                            </div>
+                            <div class="final-stat">
+                                <span class="stat-label">Tentativas:</span>
+                                <span id="finalAttempts" class="stat-value">0</span>
+                            </div>
+                        </div>
+                        <div class="performance-message">
+                            <p id="performanceText">Excelente trabalho!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="playAgainBtn" class="btn btn-primary">Jogar Novamente</button>
+                    <button id="backToMenuBtn" class="btn btn-secondary">Menu Principal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/memory-game.js"></script>
+</body>
+</html>

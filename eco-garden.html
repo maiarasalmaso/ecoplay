@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ EcoPlanta - Energia Renovável | EcoPlay</title>
+    <link rel="stylesheet" href="css/eco-garden.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">⚡ EcoPlanta</h1>
+                <nav class="nav">
+                <a href="index.html" class="nav-link">🏠 Início</a>
+                <a href="games.html" class="nav-link">🎮 Jogos</a>
+                <button class="nav-btn" id="help-btn">❓ Ajuda</button>
+            </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Game Container -->
+    <main class="game-container">
+        <!-- Game Header -->
+        <div class="game-header">
+            <div class="game-info">
+                <h2>⚡ Meu EcoPlanta</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-icon">🌟</span>
+                        <span class="stat-value" id="score">0</span>
+                        <span class="stat-label">Pontos</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">🔋</span>
+                        <span class="stat-value" id="energy-level">50</span>
+                        <span class="stat-label">Energia</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">🌱</span>
+                        <span class="stat-value" id="plants-count">0</span>
+                        <span class="stat-label">Plantas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">💧</span>
+                        <span class="stat-value" id="water-level">100</span>
+                        <span class="stat-label">Água</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">🎯</span>
+                        <span class="stat-value" id="player-level">1</span>
+                        <span class="stat-label">Nível</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Painel de Objetivos -->
+            <div class="objectives-panel">
+                <div class="objectives-header">
+                    <h3>🎯 Objetivos</h3>
+                    <button id="toggle-objectives" class="toggle-btn" title="Recolher Objetivos">▼</button>
+                </div>
+                <div id="objectives-list" class="objectives-list">
+                    <!-- Objetivos serão adicionados dinamicamente -->
+                </div>
+            </div>
+            
+            <!-- Controls -->
+            <div class="controls">
+                <button class="control-btn" id="plant-btn" title="Plantar Semente">
+                    <span class="btn-icon">🌱</span>
+                    <span class="btn-text">Plantar</span>
+                </button>
+                <button class="control-btn" id="solar-btn" title="Instalar Painel Solar">
+                    <span class="btn-icon">🔆</span>
+                    <span class="btn-text">Solar</span>
+                </button>
+                <button class="control-btn" id="wind-btn" title="Instalar Turbina Eólica">
+                    <span class="btn-icon">💨</span>
+                    <span class="btn-text">Eólica</span>
+                </button>
+                <button class="control-btn" id="hydro-btn" title="Instalar Hidrelétrica">
+                    <span class="btn-icon">🌊</span>
+                    <span class="btn-text">Hidrelétrica</span>
+                </button>
+                <button class="control-btn" id="water-btn" title="Regar Plantas (Usa Energia)">
+                    <span class="btn-icon">💧</span>
+                    <span class="btn-text">Regar</span>
+                </button>
+                <button class="control-btn" id="harvest-btn" title="Colher">
+                    <span class="btn-icon">🌸</span>
+                    <span class="btn-text">Colher</span>
+                </button>
+                <button class="control-btn" id="collect-water-btn" title="Coletar Água da Hidrelétrica (Perde Energia)">
+                    <span class="btn-icon">🚰</span>
+                    <span class="btn-text">Coletar H₂O</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Garden Area -->
+        <div class="garden-area">
+            <div class="garden-grid" id="garden-grid">
+                <!-- Casa Inteligente no Centro -->
+                <div id="smart-house" class="smart-house">
+                    <div class="house-structure">
+                        <div class="house-roof">🏠</div>
+                        <div class="house-body">
+                            <div class="house-windows">
+                                <div class="window" id="window-1">🪟</div>
+                                <div class="window" id="window-2">🪟</div>
+                                <div class="window" id="window-3">🪟</div>
+                                <div class="window" id="window-4">🪟</div>
+                            </div>
+                            <div class="house-door">🚪</div>
+                        </div>
+                    </div>
+                    <div class="house-info">
+                        <div class="energy-status">
+                            <span id="house-energy-level">100</span>% Energia
+                        </div>
+                        <div class="lighting-status">
+                            <span id="lights-on">4</span>/4 Luzes Acesas
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de Plantações ao redor da casa -->
+                <div id="crop-fields" class="crop-fields">
+                    <div class="crop-field field-1">🌾🌾🌾</div>
+                    <div class="crop-field field-2">🌽🌽🌽</div>
+                    <div class="crop-field field-3">🥕🥕🥕</div>
+                    <div class="crop-field field-4">🥬🥬🥬</div>
+                    <div class="crop-field field-5">🍅🍅🍅</div>
+                    <div class="crop-field field-6">🌶️🌶️🌶️</div>
+                </div>
+
+                <!-- Vasos serão gerados dinamicamente -->
+            </div>
+        </div>
+
+        <!-- Seed Selection -->
+        <div class="seed-selection" id="seed-selection">
+            <h3>🌱 Escolha sua Planta Energética</h3>
+            <div class="seeds-grid">
+                <div class="seed-card" data-seed="sunflower">
+                    <div class="seed-icon">🌻</div>
+                    <div class="seed-name">Girassol</div>
+                    <div class="seed-time">2 min</div>
+                    <div class="seed-energy">+5 energia</div>
+                </div>
+                <div class="seed-card" data-seed="biomass">
+                    <div class="seed-icon">🌾</div>
+                    <div class="seed-name">Biomassa</div>
+                    <div class="seed-time">5 min</div>
+                    <div class="seed-energy">+15 energia</div>
+                </div>
+                <div class="seed-card" data-seed="corn">
+                    <div class="seed-icon">🌽</div>
+                    <div class="seed-name">Milho</div>
+                    <div class="seed-time">3 min</div>
+                    <div class="seed-energy">+8 energia</div>
+                </div>
+                <div class="seed-card" data-seed="algae">
+                    <div class="seed-icon">🟢</div>
+                    <div class="seed-name">Algas</div>
+                    <div class="seed-time">4 min</div>
+                    <div class="seed-energy">+10 energia</div>
+                </div>
+            </div>
+            <button class="close-btn" id="close-seeds">❌</button>
+        </div>
+
+        <!-- Achievement Popup -->
+        <div class="achievement-popup" id="achievement-popup">
+            <div class="achievement-content">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-title">Conquista Desbloqueada!</div>
+                <div class="achievement-description" id="achievement-text"></div>
+                <button class="achievement-close">✨ Legal!</button>
+            </div>
+        </div>
+
+        <!-- Quiz Modal -->
+        <div class="quiz-modal" id="quiz-modal">
+            <div class="quiz-content">
+                <h3>⚡ Quiz de Energia Renovável</h3>
+                <div class="quiz-question" id="quiz-question"></div>
+                <div class="quiz-options" id="quiz-options"></div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+                <button class="quiz-close" id="quiz-close">Continuar</button>
+            </div>
+        </div>
+
+        <!-- Help Button -->
+        <button class="help-btn" id="help-btn" title="Como Jogar">❓</button>
+
+        <!-- Help Modal -->
+        <div class="help-modal" id="help-modal">
+            <div class="help-content">
+                <h3>⚡ Como Jogar EcoPlanta</h3>
+                <div class="help-steps">
+                    <div class="help-step">
+                        <span class="step-icon">1️⃣</span>
+                        <span class="step-text">Instale painéis solares (🔆) e turbinas eólicas (💨) para gerar energia</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-icon">2️⃣</span>
+                        <span class="step-text">Plante sementes energéticas que produzem biomassa</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-icon">3️⃣</span>
+                        <span class="step-text">Use energia para regar plantas e manter o jardim</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-icon">4️⃣</span>
+                        <span class="step-text">Colha plantas maduras para ganhar mais energia e pontos</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-icon">5️⃣</span>
+                        <span class="step-text">Balance produção e consumo para um jardim sustentável!</span>
+                    </div>
+                </div>
+                <button class="help-close" id="help-close">Entendi! ⚡</button>
+            </div>
+        </div>
+
+        <!-- Sound Controls -->
+        <div class="sound-controls">
+            <button class="sound-btn" id="mute-btn" title="Silenciar">🔊</button>
+            <button class="sound-btn" id="music-btn" title="Música">🎵</button>
+            <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="50" title="Volume">
+        </div>
+    </main>
+
+
+
+    <!-- Auto Info Panel -->
+    <div class="auto-info-panel" id="auto-info-panel">
+        <div class="info-content">
+            <div class="info-icon" id="info-icon">⚡</div>
+            <h4 id="info-title">Energia Renovável</h4>
+            <p id="info-description">Informações sobre energia limpa</p>
+            <div class="info-fact" id="info-fact">💡 Fato interessante aqui!</div>
+        </div>
+    </div>
+
+    <!-- Weather Events -->
+    <div class="weather-event" id="weather-event">
+        <div class="weather-content">
+            <div class="weather-icon" id="weather-icon">☀️</div>
+            <div class="weather-text" id="weather-text">Dia ensolarado!</div>
+        </div>
+    </div>
+
+    <!-- Particles for effects -->
+    <div class="particles" id="particles"></div>
+
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/eco-garden.js"></script>
+</body>
+</html>

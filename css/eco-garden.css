@@ -1,0 +1,1954 @@
+/* EcoPlanta - Energia Renovável CSS */
+/* Design colorido e educativo sobre energia sustentável para crianças de 7 anos */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #90EE90 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animated background clouds */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.3) 10%, transparent 10%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.2) 15%, transparent 15%),
+        radial-gradient(circle at 40% 70%, rgba(255,255,255,0.25) 12%, transparent 12%);
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Header */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: #2E8B57;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #2E8B57;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background: rgba(46, 139, 87, 0.1);
+}
+
+.nav-link:hover {
+    background: #2E8B57;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Game Container */
+.game-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Game Header */
+.game-header {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.game-info h2 {
+    font-family: 'Fredoka One', cursive;
+    color: #2E8B57;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #FFE4B5, #F0E68C);
+    padding: 15px;
+    border-radius: 15px;
+    min-width: 80px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2E8B57;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 600;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    background: linear-gradient(135deg, #32CD32, #228B22);
+    border: none;
+    border-radius: 15px;
+    padding: 15px 20px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 80px;
+    box-shadow: 0 4px 15px rgba(50, 205, 50, 0.3);
+}
+
+.control-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(50, 205, 50, 0.4);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+.control-btn.active {
+    background: linear-gradient(135deg, #FF6347, #FF4500);
+    box-shadow: 0 4px 15px rgba(255, 99, 71, 0.3);
+}
+
+/* Botões específicos de energia */
+#solar-btn {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+#solar-btn:hover {
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+}
+
+#wind-btn {
+    background: linear-gradient(135deg, #87CEEB, #4682B4);
+    box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+}
+
+#wind-btn:hover {
+    box-shadow: 0 6px 20px rgba(135, 206, 235, 0.4);
+}
+
+.btn-icon {
+    font-size: 1.5rem;
+}
+
+.btn-text {
+    font-size: 0.9rem;
+}
+
+/* Garden Area */
+.garden-area {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.garden-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.pot {
+    width: 120px;
+    height: 140px;
+    background: linear-gradient(135deg, #D2691E, #A0522D);
+    border-radius: 15px 15px 25px 25px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 10px;
+}
+
+.pot:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.pot::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 10px;
+    right: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, #8B4513, #654321);
+    border-radius: 10px;
+}
+
+.pot.empty::after {
+    content: '🌱';
+    font-size: 2rem;
+    opacity: 0.3;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.plant {
+    font-size: 3rem;
+    animation: grow 0.5s ease-out;
+    margin-bottom: 10px;
+}
+
+@keyframes grow {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.plant.needs-water {
+    filter: grayscale(50%);
+    animation: shake 1s ease-in-out infinite;
+}
+
+.plant.needs-sun {
+    filter: brightness(0.7);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* Elementos de Energia Renovável */
+.solar-panel {
+    width: 120px;
+    height: 140px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #FF8C00;
+}
+
+.solar-panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+.solar-panel::before {
+    content: '🔆';
+    font-size: 3rem;
+    animation: glow 2s ease-in-out infinite;
+}
+
+.solar-panel::after {
+    content: 'Painel Solar';
+    position: absolute;
+    bottom: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #8B4513;
+}
+
+.wind-turbine {
+    width: 120px;
+    height: 140px;
+    background: linear-gradient(135deg, #87CEEB, #4682B4);
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #4169E1;
+}
+
+.wind-turbine:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(135, 206, 235, 0.4);
+}
+
+.wind-turbine::before {
+    content: '💨';
+    font-size: 3rem;
+    animation: spin 3s linear infinite;
+}
+
+.wind-turbine::after {
+    content: 'Turbina Eólica';
+    position: absolute;
+    bottom: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2F4F4F;
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.plant.ready-harvest {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.growth-stage {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #2E8B57;
+}
+
+/* Seed Selection Modal */
+.seed-selection {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.seed-selection.active {
+    display: flex;
+}
+
+.seeds-grid {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    position: relative;
+    max-width: 400px;
+}
+
+.seeds-grid h3 {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #2E8B57;
+    font-family: 'Fredoka One', cursive;
+    margin-bottom: 10px;
+}
+
+.seed-card {
+    background: linear-gradient(135deg, #FFE4B5, #F0E68C);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.seed-card:hover {
+    transform: translateY(-5px);
+    border-color: #32CD32;
+    box-shadow: 0 8px 25px rgba(50, 205, 50, 0.3);
+}
+
+.seed-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.seed-name {
+    font-weight: 700;
+    color: #2E8B57;
+    margin-bottom: 5px;
+}
+
+.seed-time {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.seed-energy {
+    font-size: 0.8rem;
+    color: #FFD700;
+    font-weight: 600;
+    background: rgba(255, 215, 0, 0.2);
+    border-radius: 10px;
+    padding: 2px 8px;
+    margin-top: 5px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.close-btn:hover {
+    background: rgba(255, 0, 0, 0.1);
+}
+
+/* Achievement Popup */
+.achievement-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+.achievement-popup.active {
+    display: flex;
+}
+
+.achievement-content {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    animation: achievementPop 0.5s ease-out;
+}
+
+@keyframes achievementPop {
+    0% { transform: scale(0) rotate(180deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.achievement-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.achievement-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: #8B4513;
+    margin-bottom: 15px;
+}
+
+.achievement-description {
+    color: #654321;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.achievement-close {
+    background: linear-gradient(135deg, #32CD32, #228B22);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 25px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.achievement-close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(50, 205, 50, 0.4);
+}
+
+/* Quiz Modal */
+.quiz-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1002;
+}
+
+.quiz-modal.active {
+    display: flex;
+}
+
+.quiz-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.quiz-content h3 {
+    font-family: 'Fredoka One', cursive;
+    color: #2E8B57;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.quiz-question {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.quiz-option {
+    background: linear-gradient(135deg, #E6F3FF, #CCE7FF);
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-weight: 600;
+}
+
+.quiz-option:hover {
+    border-color: #32CD32;
+    transform: translateY(-2px);
+}
+
+.quiz-option.correct {
+    background: linear-gradient(135deg, #90EE90, #32CD32);
+    color: white;
+}
+
+.quiz-option.incorrect {
+    background: linear-gradient(135deg, #FFB6C1, #FF6B6B);
+    color: white;
+}
+
+.quiz-feedback {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+    min-height: 20px;
+}
+
+.quiz-close {
+    background: linear-gradient(135deg, #32CD32, #228B22);
+    border: none;
+    border-radius: 15px;
+    padding: 12px 25px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.quiz-close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(50, 205, 50, 0.4);
+}
+
+/* Help Modal */
+.help-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1003;
+}
+
+.help-modal.active {
+    display: flex;
+}
+
+.help-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.help-content h3 {
+    font-family: 'Fredoka One', cursive;
+    color: #2E8B57;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.help-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.help-step {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: linear-gradient(135deg, #F0F8FF, #E6F3FF);
+    border-radius: 15px;
+}
+
+.step-icon {
+    font-size: 1.5rem;
+    min-width: 30px;
+}
+
+.step-text {
+    font-weight: 600;
+    color: #333;
+}
+
+.help-close {
+    background: linear-gradient(135deg, #32CD32, #228B22);
+    border: none;
+    border-radius: 15px;
+    padding: 12px 25px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.help-close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(50, 205, 50, 0.4);
+}
+
+/* Help Button */
+.help-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF6347, #FF4500);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255, 99, 71, 0.4);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.help-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(255, 99, 71, 0.5);
+}
+
+/* Sound Controls */
+.sound-controls {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+}
+
+.sound-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.sound-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.sound-btn.muted {
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.volume-slider {
+    width: 100px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Particles */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.particle {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: particleFloat 3s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.5);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .game-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .controls {
+        justify-content: center;
+    }
+    
+    .garden-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 15px;
+    }
+    
+    .pot {
+        width: 100px;
+        height: 120px;
+    }
+    
+    .seeds-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+    
+    .sound-controls {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .help-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.5rem;
+    }
+    
+    .nav {
+        gap: 10px;
+    }
+    
+    .nav-link {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .stats {
+        gap: 10px;
+    }
+    
+    .stat {
+        padding: 10px;
+        min-width: 60px;
+    }
+    
+    .control-btn {
+        padding: 12px 15px;
+        min-width: 70px;
+    }
+    
+    .garden-grid {
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 10px;
+    }
+    
+    .pot {
+        width: 80px;
+        height: 100px;
+    }
+    
+    .plant {
+        font-size: 2rem;
+    }
+}
+
+/* Educational Panel */
+.educational-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.educational-panel.active {
+    display: flex;
+}
+
+.educational-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.educational-content h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+.educational-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.edu-tab {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.edu-tab.active,
+.edu-tab:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.educational-info {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.edu-content {
+    display: none;
+}
+
+.edu-content.active {
+    display: block;
+}
+
+.edu-content h4 {
+    color: #FFD700;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.edu-content p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.edu-fact {
+    background: rgba(255, 215, 0, 0.2);
+    border-left: 4px solid #FFD700;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 1rem;
+}
+
+.educational-close {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #32CD32, #228B22);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.educational-close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(50, 205, 50, 0.4);
+}
+
+/* Educational Tips */
+.educational-tip {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(76, 175, 80, 0.3);
+    z-index: 1001;
+    opacity: 0;
+    transition: all 0.5s ease;
+    max-width: 80%;
+    text-align: center;
+}
+
+.educational-tip.active {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* Auto Info Panel */
+.auto-info-panel {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 300px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: translateX(400px);
+    transition: all 0.5s ease;
+    z-index: 1000;
+}
+
+.auto-info-panel.active {
+    transform: translateX(0);
+}
+
+.info-content {
+    text-align: center;
+}
+
+.info-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: bounce 2s infinite;
+}
+
+.info-content h4 {
+    color: #FFD700;
+    margin: 10px 0;
+    font-size: 1.3rem;
+}
+
+.info-content p {
+    margin: 10px 0;
+    line-height: 1.4;
+}
+
+.info-fact {
+    background: rgba(255, 215, 0, 0.2);
+    border-left: 4px solid #FFD700;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+/* Weather Events */
+.weather-event {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    transition: all 0.5s ease;
+}
+
+.weather-event.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.weather-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    animation: pulse 1.5s infinite;
+}
+
+.weather-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Animações mais dinâmicas */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.6);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+    20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+@keyframes rainbow {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Aplicar animações aos elementos do jogo */
+.solar-panel {
+    animation: glow 3s ease-in-out infinite;
+}
+
+.wind-turbine {
+    animation: float 4s ease-in-out infinite;
+}
+
+.wind-turbine .turbine-blades {
+    animation: rotate 2s linear infinite;
+}
+
+.plant {
+    animation: float 6s ease-in-out infinite;
+}
+
+.control-btn:hover {
+    animation: shake 0.5s ease-in-out;
+}
+
+.achievement-popup {
+    animation: rainbow 2s linear infinite;
+}
+
+.particles .particle {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Efeitos de hover mais dinâmicos */
+.pot:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Animação de energia crescendo */
+.energy-bar {
+    background: linear-gradient(90deg, #4CAF50, #8BC34A, #CDDC39);
+    background-size: 200% 100%;
+    animation: energyFlow 3s ease-in-out infinite;
+}
+
+@keyframes energyFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Efeitos de celebração */
+.celebration-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5rem;
+    animation: celebrationPulse 2s ease-in-out;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+@keyframes celebrationPulse {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+.achievement-popup.celebration {
+    animation: achievementCelebration 1s ease-in-out;
+    transform: scale(1.1);
+}
+
+@keyframes achievementCelebration {
+    0% {
+        transform: scale(0.8) rotate(-5deg);
+        opacity: 0;
+    }
+    25% {
+        transform: scale(1.2) rotate(2deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1) rotate(-1deg);
+    }
+    75% {
+        transform: scale(1.15) rotate(1deg);
+    }
+    100% {
+        transform: scale(1.1) rotate(0deg);
+    }
+}
+
+/* Efeitos de partículas melhorados */
+.particle {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: particleFloat 3s ease-out forwards;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) rotate(360deg) scale(0.5);
+    }
+}
+
+/* Efeitos de hover melhorados para botões */
+.control-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.control-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+.control-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Animação de crescimento para plantas */
+.plant.growing {
+    animation: plantGrow 2s ease-in-out;
+}
+
+@keyframes plantGrow {
+    0% {
+        transform: scale(0.1);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Efeito de brilho para equipamentos de energia */
+.energy-equipment {
+    position: relative;
+}
+
+.energy-equipment::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.5), transparent);
+    border-radius: inherit;
+    animation: energyGlow 3s linear infinite;
+    z-index: -1;
+}
+
+@keyframes energyGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Casa Inteligente */
+.smart-house {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 3px solid #4CAF50;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    min-width: 200px;
+    min-height: 180px;
+}
+
+.house-structure {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.house-roof {
+    font-size: 4rem;
+    margin-bottom: -15px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    color: #8B4513;
+}
+
+.house-body {
+    position: relative;
+    background: linear-gradient(135deg, #D2B48C, #F5DEB3);
+    border-radius: 15px;
+    padding: 15px;
+    margin: 0 auto;
+    width: 140px;
+    height: 90px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border: 2px solid #8B4513;
+}
+
+.house-windows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.window {
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    filter: brightness(0.7);
+    position: relative;
+}
+
+/* Estados de iluminação das janelas */
+.window.lit {
+    filter: brightness(1.5) drop-shadow(0 0 10px #FFD700);
+    animation: windowGlow 2s ease-in-out infinite alternate;
+}
+
+.window.dim {
+    filter: brightness(0.9) drop-shadow(0 0 5px #FFA500);
+    animation: windowDim 3s ease-in-out infinite alternate;
+}
+
+.window.off {
+    filter: brightness(0.4) grayscale(0.8);
+}
+
+@keyframes windowGlow {
+    0% { filter: brightness(1.5) drop-shadow(0 0 10px #FFD700); }
+    100% { filter: brightness(1.8) drop-shadow(0 0 15px #FFD700); }
+}
+
+@keyframes windowDim {
+    0% { filter: brightness(0.9) drop-shadow(0 0 5px #FFA500); }
+    100% { filter: brightness(1.1) drop-shadow(0 0 8px #FFA500); }
+}
+
+.house-door {
+    font-size: 1.5rem;
+    margin-top: 5px;
+}
+
+.house-info {
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+    padding: 12px;
+    color: white;
+    font-size: 1rem;
+    margin-top: 15px;
+    border: 1px solid #4CAF50;
+}
+
+.energy-status {
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #4CAF50;
+    font-size: 1.1rem;
+}
+
+.lighting-status {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+/* Área de Plantações */
+.crop-fields {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.crop-field {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: cropSway 4s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.field-1 {
+    top: 10%;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.field-2 {
+    top: 15%;
+    right: 20%;
+    animation-delay: 0.5s;
+}
+
+.field-3 {
+    bottom: 20%;
+    left: 10%;
+    animation-delay: 1s;
+}
+
+.field-4 {
+    bottom: 15%;
+    right: 15%;
+    animation-delay: 1.5s;
+}
+
+.field-5 {
+    top: 40%;
+    left: 5%;
+    animation-delay: 2s;
+}
+
+.field-6 {
+    top: 45%;
+    right: 8%;
+    animation-delay: 2.5s;
+}
+
+@keyframes cropSway {
+    0%, 100% {
+        transform: rotate(-2deg) scale(1);
+    }
+    50% {
+        transform: rotate(2deg) scale(1.05);
+    }
+}
+
+/* Estados de energia da casa */
+.smart-house.high-energy {
+    border-color: #00FF00;
+    box-shadow: 0 8px 32px rgba(0, 255, 0, 0.3);
+}
+
+.smart-house.medium-energy {
+    border-color: #FFD700;
+    box-shadow: 0 8px 32px rgba(255, 215, 0, 0.3);
+}
+
+.smart-house.low-energy {
+    border-color: #FF6B6B;
+    box-shadow: 0 8px 32px rgba(255, 107, 107, 0.3);
+    animation: lowEnergyPulse 2s ease-in-out infinite;
+}
+
+@keyframes lowEnergyPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Conexões de Energia */
+.energy-connection {
+    position: absolute;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #FFD700, transparent);
+    border-radius: 2px;
+    animation: energyFlow 2s ease-in-out;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    z-index: 10;
+}
+
+@keyframes energyFlow {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
+
+/* Estados de energia da casa */
+.smart-house.high-energy {
+    filter: brightness(1.2);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+}
+
+.smart-house.medium-energy {
+    filter: brightness(1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.smart-house.low-energy {
+    filter: brightness(0.8);
+    box-shadow: 0 0 10px rgba(255, 100, 100, 0.3);
+    animation: lowEnergyPulse 3s infinite;
+}
+
+.smart-house.receiving-energy {
+    animation: energyReceive 2s ease-in-out;
+}
+
+@keyframes energyReceive {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05); box-shadow: 0 0 40px rgba(0, 255, 0, 0.6); }
+    50% { transform: scale(1.1); box-shadow: 0 0 50px rgba(0, 255, 0, 0.8); }
+    75% { transform: scale(1.05); box-shadow: 0 0 40px rgba(0, 255, 0, 0.6); }
+    100% { transform: scale(1); }
+}
+
+/* Efeitos de conexão energética */
+.energy-connection {
+    position: absolute;
+    width: 2px;
+    background: linear-gradient(90deg, transparent, #FFD700, transparent);
+    animation: energyFlow 2s linear infinite;
+    z-index: 50;
+}
+
+@keyframes energyFlow {
+    0% {
+        background-position: -100% 0;
+    }
+    100% {
+        background-position: 100% 0;
+    }
+}
+
+/* Animação específica para turbinas eólicas */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.wind-turbine {
+    animation: spin 3s linear infinite;
+}
+
+/* Hidrelétrica */
+.hydroelectric {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 1.8em;
+    animation: waterFlow 3s ease-in-out infinite;
+}
+
+.hydro-dam {
+    font-size: 0.8em;
+    margin-bottom: 2px;
+}
+
+.hydro-water {
+    font-size: 1.2em;
+    animation: waterWave 2s ease-in-out infinite;
+    margin-bottom: 2px;
+}
+
+.hydro-turbine {
+    font-size: 1em;
+    animation: energyPulse 1.5s ease-in-out infinite;
+}
+
+.water-level {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 0.6em;
+    opacity: 0.8;
+}
+
+@keyframes waterFlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+}
+
+@keyframes waterWave {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(-5deg); }
+    75% { transform: scale(1.1) rotate(5deg); }
+}
+
+@keyframes energyPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+.has-hydro {
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #4facfe);
+    border: 2px solid #00bcd4;
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.5);
+}
+
+.water-source::before {
+    content: '💧';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 0.8em;
+    animation: waterDrop 2s ease-in-out infinite;
+}
+
+@keyframes waterDrop {
+    0%, 100% { transform: translateY(0px) scale(1); opacity: 1; }
+    50% { transform: translateY(5px) scale(1.2); opacity: 0.7; }
+}
+
+/* Efeito de pulsação para elementos prontos para colher */
+.ready-harvest {
+    animation: harvestPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes harvestPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.1);
+        filter: brightness(1.3);
+    }
+}
+
+/* Painel de Objetivos */
+.objectives-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #4CAF50;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.objectives-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #4CAF50;
+    padding-bottom: 8px;
+}
+
+.objectives-header h3 {
+    margin: 0;
+    color: #2E7D32;
+    font-size: 1.2em;
+}
+
+.toggle-btn {
+    background: #4CAF50;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    color: white;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+    background: #45a049;
+    transform: scale(1.1);
+}
+
+.objectives-list {
+    max-height: 400px;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+}
+
+.objectives-list.collapsed {
+    max-height: 0;
+    overflow: hidden;
+}
+
+.objective-item {
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid #4CAF50;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.objective-item.completed {
+    background: rgba(76, 175, 80, 0.3);
+    border-color: #2E7D32;
+    opacity: 0.8;
+}
+
+.objective-title {
+    font-weight: bold;
+    color: #2E7D32;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.objective-description {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.objective-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8em;
+    color: #666;
+}
+
+.objective-reward {
+    background: #FFD700;
+    color: #333;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.8em;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(76, 175, 80, 0.2);
+    border-radius: 3px;
+    margin: 5px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* Animações para notificações */
+@keyframes objectivePopup {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    30% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    90% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+}
+
+@keyframes levelUpAnimation {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(-10deg);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2) rotate(5deg);
+    }
+    40% {
+        transform: translate(-50%, -50%) scale(0.95) rotate(-2deg);
+    }
+    60% {
+        transform: translate(-50%, -50%) scale(1.05) rotate(1deg);
+    }
+    80% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    90% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8) rotate(0deg);
+    }
+}

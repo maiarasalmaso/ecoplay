@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 EcoQuiz Passa ou Repassa - EcoPlay</title>
+    <link rel="stylesheet" href="css/eco-passa-repassa.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Boas-vindas -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <div class="game-header">
+                <h1 class="game-title">🎯 EcoQuiz Passa ou Repassa</h1>
+                <p class="game-subtitle">Teste seus conhecimentos sobre energia renovável!</p>
+            </div>
+            
+            <div class="energy-icons">
+                <div class="energy-icon">☀️</div>
+                <div class="energy-icon">💨</div>
+                <div class="energy-icon">💧</div>
+                <div class="energy-icon">🌍</div>
+            </div>
+            
+            <div class="team-setup">
+                <h2>Configurar Equipes</h2>
+                <div class="team-inputs">
+                    <div class="team-input-group">
+                        <label for="team1-name">Nome da Equipe 1:</label>
+                        <input type="text" id="team1-name" placeholder="Equipe Solar" maxlength="20">
+                    </div>
+                    <div class="team-input-group">
+                        <label for="team2-name">Nome da Equipe 2:</label>
+                        <input type="text" id="team2-name" placeholder="Equipe Eólica" maxlength="20">
+                    </div>
+                </div>
+                
+                <div class="difficulty-selection">
+                    <h3>Nível de Dificuldade:</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" data-difficulty="facil">🌱 Fácil</button>
+                        <button class="difficulty-btn active" data-difficulty="medio">⚡ Médio</button>
+                        <button class="difficulty-btn" data-difficulty="dificil">🔥 Difícil</button>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="start-game" class="start-btn">🚀 Começar Jogo</button>
+        </div>
+    </div>
+
+    <!-- Tela do Jogo -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <!-- Header do Jogo -->
+            <div class="game-header-playing">
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Pergunta</span>
+                        <span class="stat-value"><span id="question-number">1</span>/<span id="total-questions">20</span></span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Tempo</span>
+                        <span id="timer" class="stat-value">60s</span>
+                    </div>
+                </div>
+                
+                <button id="pause-btn" class="pause-btn">⏸️</button>
+            </div>
+
+            <!-- Placar das Equipes -->
+            <div class="scoreboard">
+                <div class="team team1" id="team1">
+                    <div class="team-name team1-name">Equipe Solar</div>
+                    <div class="team-score" id="team1-score">0</div>
+                    <div class="team-status"></div>
+                </div>
+                
+                <div class="vs-indicator">VS</div>
+                
+                <div class="team team2" id="team2">
+                    <div class="team-name team2-name">Equipe Eólica</div>
+                    <div class="team-score" id="team2-score">0</div>
+                    <div class="team-status"></div>
+                </div>
+            </div>
+
+            <!-- Área da Pergunta -->
+            <div class="question-area">
+                <div class="current-team-indicator" id="current-team">
+                    🌟 Vez da Equipe Solar
+                </div>
+                
+                <div class="question-card">
+                    <div class="question-category" id="question-category">Energia Solar</div>
+                    <div class="question-text" id="question-text">
+                        Qual é a principal fonte de energia renovável que vem do sol?
+                    </div>
+                </div>
+                
+                <div class="question-actions">
+                    <button id="pass-btn" class="action-btn pass-btn">
+                        ⏭️ Passar
+                    </button>
+                    <button id="answer-btn" class="action-btn answer-btn">
+                        ✅ Responder
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área de Resposta -->
+            <div class="answer-area" id="answer-area" style="display: none;">
+                <div class="answer-input-container">
+                    <input type="text" id="answer-input" placeholder="Digite sua resposta aqui..." maxlength="100">
+                    <button id="submit-answer" class="submit-btn">Enviar</button>
+                </div>
+                
+                <div class="answer-feedback" id="answer-feedback"></div>
+                
+                <div class="correct-answer" id="correct-answer" style="display: none;">
+                    <strong>Resposta correta:</strong> <span id="correct-answer-text"></span>
+                </div>
+                
+                <div class="answer-actions" id="answer-actions">
+                    <button id="correct-btn" class="feedback-btn correct-btn">✅ Correto</button>
+                    <button id="incorrect-btn" class="feedback-btn incorrect-btn">❌ Incorreto</button>
+                    <button id="next-question" class="next-btn" style="display: none;">➡️ Próxima</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Pausa -->
+    <div id="pause-screen" class="screen overlay">
+        <div class="pause-container">
+            <h2>⏸️ Jogo Pausado</h2>
+            <p>O jogo está pausado. Clique em continuar quando estiver pronto!</p>
+            <div class="pause-actions">
+                <button id="resume-btn" class="resume-btn">▶️ Continuar</button>
+                <button id="restart-btn" class="restart-btn">🔄 Reiniciar</button>
+                <button id="quit-btn" class="quit-btn">🏠 Sair</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Fim de Jogo -->
+    <div id="gameOver-screen" class="screen overlay">
+        <div class="game-over-container">
+            <div class="winner-announcement">
+                <h2 id="winner-text">🏆 Parabéns!</h2>
+                <div id="winner-team" class="winner-team">Equipe Solar Venceu!</div>
+                <div class="final-scores">
+                    <div class="final-score" id="final-team1-score">
+                        <span class="team-name">Equipe Solar:</span>
+                        <span class="score">15 pontos</span>
+                    </div>
+                    <div class="final-score" id="final-team2-score">
+                        <span class="team-name">Equipe Eólica:</span>
+                        <span class="score">12 pontos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-stats-final">
+                <h3>📊 Estatísticas do Jogo</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Duração:</span>
+                        <span id="game-duration" class="stat-value">8 minutos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Perguntas:</span>
+                        <span id="questions-answered" class="stat-value">20</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Precisão:</span>
+                        <span id="accuracy" class="stat-value">75%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Dificuldade:</span>
+                        <span id="difficulty-played" class="stat-value">Médio</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-over-actions">
+                <button id="play-again" class="play-again-btn">🔄 Jogar Novamente</button>
+                <button id="back-menu" class="back-menu-btn">🏠 Menu Principal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/eco-passa-repassa.js"></script>
+</body>
+</html>

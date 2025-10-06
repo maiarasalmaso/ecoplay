@@ -1,0 +1,135 @@
+:root{
+  --primary-green: #4CAF50;
+  --primary-blue: #2196F3;
+  --primary-purple: #9C27B0;
+  --accent-yellow: #FFD700;
+  --accent-orange: #FF9800;
+  --dark-text: #2E2E2E;
+  --light-text: #FFFFFF;
+  --shadow: rgba(0,0,0,.18);
+  --gradient-eco: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+  --gradient-tech: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+
+  --renewable: var(--primary-green);
+  --nonrenewable: #ef5350;
+  --card-bg: #ffffff;
+  --card-border: #e0e0e0;
+  --text: var(--dark-text);
+  --accent: var(--accent-yellow);
+}
+
+body{
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #f0f8ff 0%, #e8f5e8 100%);
+  color: var(--dark-text);
+}
+
+.game-container{
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.game-header{
+  display:flex; align-items:center; gap:12px; margin-bottom:12px;
+}
+.back-button{ color:var(--primary-blue); text-decoration:none; opacity:.9 }
+.game-title{ font-size:1.8rem; margin:0; background: var(--gradient-eco); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+.game-stats{ display:flex; gap:16px; flex-wrap:wrap; margin:10px 0 18px }
+.game-stats .stat{ background:#ffffffcc; color:var(--dark-text); padding:8px 12px; border-radius:12px; box-shadow:0 4px 14px var(--shadow) }
+.game-stats .stat span:first-child{ opacity:.85; margin-right:6px }
+
+.targets{ display:flex; justify-content:space-between; margin:12px 0 18px }
+.target{ display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,.12) }
+.target-left{ background:var(--gradient-eco); color:#fff }
+.target-right{ background:linear-gradient(135deg, var(--nonrenewable), #f06292); color:#fff }
+.target-icon{ font-size:1.2rem }
+.target-label{ font-weight:700 }
+
+.game-area{ position:relative; min-height:420px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start }
+
+.stack{ position:relative; width:320px; height:360px; perspective:1200px; margin-top:10px }
+.card{ position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:260px; height:220px; background:var(--card-bg); color:var(--text); border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,.25); border:1px solid var(--card-border); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; transition:transform .2s ease, box-shadow .2s ease }
+.card .emoji{ font-size:2.6rem }
+.card .label{ font-weight:800 }
+.card .tag{ font-size:.85rem; padding:4px 8px; border-radius:999px; color:#fff }
+.tag.renewable{ background:var(--renewable) }
+.tag.nonrenewable{ background:var(--nonrenewable) }
+
+.badge{ display:inline-block; padding:4px 8px; border-radius:999px; background:var(--gradient-tech); color:#fff; font-weight:700 }
+
+/* Cartas de fundo para sensação de pilha */
+.card.ghost{ opacity:.25; transform:translate(-50%, -50%) scale(.92); box-shadow:0 8px 24px rgba(0,0,0,.25) }
+.card.ghost:nth-child(2){ transform:translate(-50%, -50%) scale(.86) }
+.card.ghost:nth-child(3){ transform:translate(-50%, -50%) scale(.80) }
+.card.ghost:nth-child(4){ transform:translate(-50%, -50%) scale(.74) }
+.card.ghost:nth-child(5){ transform:translate(-50%, -50%) scale(.68) }
+
+.controls{ margin-top:16px }
+.start-button{ background:#ffca28; color:#2b2b2b; padding:10px 18px; border:none; border-radius:12px; font-weight:700; cursor:pointer }
+.start-button:hover{ filter:brightness(1.05) }
+
+.feedback-area{ margin-top:12px; min-height:28px }
+.feedback-message{ font-weight:600 }
+
+/* animações visuais ao enviar */
+.card.swipe-left{ animation:swipeLeft .28s ease-out forwards }
+.card.swipe-right{ animation:swipeRight .28s ease-out forwards }
+@keyframes swipeLeft{ to{ transform:translate(-140%, -50%) rotate(-12deg); opacity:.2 } }
+@keyframes swipeRight{ to{ transform:translate(40%, -50%) rotate(12deg); opacity:.2 } }
+
+/* Responsivo */
+@media (max-width:520px){
+  .stack{ width:280px; height:320px }
+  .card{ width:230px; height:200px }
+}
+
+
+/* Meters: progresso e tempo */
+.meters{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 16px }
+.meter{ background:#ffffffcc; padding:10px 12px; border-radius:12px; box-shadow:0 4px 14px var(--shadow) }
+.meter-label{ display:block; font-weight:700; margin-bottom:6px; opacity:.85 }
+.meter-rail{ position:relative; width:100%; height:12px; border-radius:999px; background:#e6e6e6; overflow:hidden }
+.meter-fill{ position:absolute; left:0; top:0; bottom:0; width:0%; border-radius:999px; background:var(--gradient-eco); transition:width .25s ease }
+.meter-fill.time{ background:linear-gradient(135deg, #66bb6a, #43a047) }
+.meter-fill.time.warn{ background:linear-gradient(135deg, #ffb300, #fb8c00) }
+.meter-fill.time.urgent{ background:linear-gradient(135deg, #ef5350, #e53935) }
+
+/* Destaque dos alvos ao arrastar */
+.target.highlight{ box-shadow:0 0 0 3px rgba(255,255,255,.6), 0 0 22px rgba(0,0,0,.25) }
+.target-left.highlight{ filter:saturate(1.15) }
+.target-right.highlight{ filter:saturate(1.15) }
+
+/* Feedback de acerto/erro nas cartas (leve) */
+.card.feedback-correct{ animation:pulseCard .4s ease }
+.card.feedback-error{ animation:shakeCard .35s ease }
+@keyframes pulseCard{ 0%{ transform:translate(-50%, -50%) scale(1) } 50%{ transform:translate(-50%, -50%) scale(1.03) } 100%{ transform:translate(-50%, -50%) scale(1) } }
+@keyframes shakeCard{ 0%,100%{ transform:translate(-50%, -50%) } 25%{ transform:translate(calc(-50% - 6px), -50%) } 75%{ transform:translate(calc(-50% + 6px), -50%) } }
+
+@media (max-width:520px){ .meters{ grid-template-columns:1fr } }
+
+
+/* Help button */
+.help-btn {
+  margin-left: auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.help-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.12);} 
+
+/* Modal base */
+.modal[hidden] { display: none; }
+.modal { position: fixed; inset: 0; display: grid; place-items: center; z-index: 1000; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.3); }
+.modal-content { position: relative; width: min(720px, 92vw); max-height: 80vh; overflow: auto; padding: 16px 20px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.85)); box-shadow: 0 14px 44px rgba(0,0,0,0.25);} 
+.modal-content h2 { margin-top: 0; }
+.modal-body h3 { margin: 12px 0 6px; }
+.modal-body ul { margin: 0 0 8px 18px; }
+.close-btn { position: absolute; right: 12px; top: 12px; border: none; background: transparent; font-size: 18px; cursor: pointer; }
+.close-btn:hover { opacity: .8; }

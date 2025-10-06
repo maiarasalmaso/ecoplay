@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHerói - Aventura da Energia Renovável</title>
+    <link rel="stylesheet" href="css/energia-renovavel.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Tela de Início -->
+        <div id="startScreen" class="screen active">
+            <div class="title-container">
+                <h1>🌱 EcoHerói 🌱</h1>
+                <h2>Aventura da Energia Renovável</h2>
+                <p>Ajude o EcoHerói a coletar energia limpa e salvar o planeta!</p>
+            </div>
+            <div class="character-preview">
+                <div class="eco-hero">🦸‍♂️</div>
+            </div>
+            <button id="startBtn" class="game-btn">🚀 Começar Aventura</button>
+            <button id="instructionsBtn" class="game-btn secondary">📖 Como Jogar</button>
+            <button id="audioBtn" class="game-btn audio-btn" title="Ativar áudio">🔊 Ativar Som</button>
+        </div>
+
+        <!-- Tela de Instruções -->
+        <div id="instructionsScreen" class="screen">
+            <div class="instructions-container">
+                <h2>🎮 Como Jogar - Energia Renovável</h2>
+                
+                <div class="instructions-section">
+                    <h3>🕹️ Controles Básicos</h3>
+                    <div class="instruction-item">
+                        <span class="key">←→</span>
+                        <span class="action">Mover para esquerda/direita</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="key">↑</span>
+                        <span class="action">Pular (duplo clique para pulo duplo)</span>
+                    </div>
+                </div>
+
+                <div class="instructions-section">
+                    <h3>⚡ Tipos de Energia</h3>
+                    <div class="instruction-item">
+                        <span class="energy solar">☀️</span>
+                        <span class="action">Energia Solar - 50 pontos</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="energy wind">💨</span>
+                        <span class="action">Energia Eólica - 75 pontos</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="energy hydro">💧</span>
+                        <span class="action">Energia Hidrelétrica - 100 pontos</span>
+                    </div>
+                </div>
+
+<div class="instructions-section">
+                    <h3>👾 Inimigos e Obstáculos</h3>
+                    <div class="instruction-item">
+                        <span class="key">🦅</span>
+                        <span class="action">Pássaros: Pule sobre eles para eliminá-los</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="key">🤖</span>
+                        <span class="action">Drones: Evite ou destrua pulando em cima</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="key">⚡</span>
+                        <span class="action">Espinhos: Cuidado! Causam dano ao toque</span>
+                    </div>
+                </div>
+
+                <div class="instructions-section">
+                    <h3>🎯 Objetivos e Progressão</h3>
+                    <div class="instruction-item">
+                        <span class="key">🏆</span>
+                        <span class="action">Complete objetivos para avançar de nível</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="key">⏱️</span>
+                        <span class="action">Termine rapidamente para bônus de tempo</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="key">🛡️</span>
+                        <span class="action">Colete escudos para proteção temporária</span>
+                    </div>
+                </div>
+
+                <p class="goal">🌟 Meta: Domine as energias renováveis e torne-se um especialista em sustentabilidade!</p>
+                <button id="backToMenuBtn" class="game-btn">🏠 Voltar ao Menu</button>
+            </div>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="gameScreen" class="screen">
+            <!-- HUD -->
+            <div id="gameHUD">
+                <div class="level-info">
+                    <span>Nível: <span id="currentLevel">1</span></span>
+                    <span id="levelName">Iniciante Verde</span>
+                    <span id="timeDisplay" style="display: none;">⏰ <span id="timeRemaining">0</span>s</span>
+                </div>
+                <div class="score-container">
+                    <div class="energy-counter">
+                        <span>☀️ Solar: <span id="solarCount">0</span>/<span id="solarGoal">2</span></span>
+                        <span>💨 Eólica: <span id="windCount">0</span>/<span id="windGoal">2</span></span>
+                        <span>💧 Hidrelétrica: <span id="hydroCount">0</span>/<span id="hydroGoal">1</span></span>
+                    </div>
+                    <div class="stats-container">
+                        <span>🎯 Pontos: <span id="currentScore">0</span></span>
+                    </div>
+                </div>
+                <button id="pauseBtn" class="pause-btn">⏸️</button>
+            </div>
+            
+            <!-- Painel de Objetivos -->
+            <div id="objectivesPanel" class="objectives-panel">
+                <div class="objectives-header">
+                    <h3>🎯 Objetivos</h3>
+                    <button id="toggleObjectives" class="toggle-btn">📋</button>
+                </div>
+                <div id="objectivesContent" class="objectives-content">
+                    <div class="primary-objective">
+                        <h4>Principal:</h4>
+                        <p id="primaryObjective">Colete energia renovável</p>
+                    </div>
+                    <div class="secondary-objectives">
+                        <h4>Bônus:</h4>
+                        <ul id="secondaryObjectives">
+                            <li class="objective-item">
+                                <span class="objective-text">Complete sem cair</span>
+                                <span class="objective-points">+100</span>
+                                <span class="objective-status">⏳</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Indicador de Progresso -->
+            <div class="progress-indicator">
+                <div class="progress-text">Progresso: <span id="progressPercent">0</span>%</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-goal" id="progressGoal">Meta: 15 energias</div>
+            </div>
+
+            <!-- Canvas do Jogo -->
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+            
+            <!-- Controles Touch para Dispositivos Móveis -->
+            <div id="touchControls" class="touch-controls">
+                <button id="leftBtn" class="touch-btn left">←</button>
+                <button id="jumpBtn" class="touch-btn jump">↑</button>
+                <button id="rightBtn" class="touch-btn right">→</button>
+            </div>
+
+            <!-- Painel de Informações -->
+            <div id="infoPanel" class="info-panel">
+                <div id="energyInfo" class="energy-info hidden">
+                    <h3 id="energyTitle"></h3>
+                    <p id="energyDescription"></p>
+                    <button id="closeInfoBtn" class="close-btn">✖️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Pausa -->
+        <div id="pauseScreen" class="screen overlay">
+            <div class="pause-container">
+                <h2>⏸️ Jogo Pausado</h2>
+                <button id="resumeBtn" class="game-btn">▶️ Continuar</button>
+                <button id="restartBtn" class="game-btn">🔄 Reiniciar</button>
+                <button id="mainMenuBtn" class="game-btn">🏠 Menu Principal</button>
+            </div>
+        </div>
+
+        <!-- Tela de Derrota -->
+        <div id="gameOverScreen" class="screen overlay">
+            <div class="defeat-simple">
+                <div class="defeat-content">
+                    <!-- Cabeçalho de derrota -->
+                    <div class="defeat-header">
+                        <div class="defeat-icon">💀</div>
+                        <h1 class="defeat-title">VOCÊ PERDEU!</h1>
+                        <h2 class="defeat-subtitle" id="defeatReason">Game Over</h2>
+                    </div>
+
+                    <!-- Botões de Ação -->
+                    <div class="defeat-actions">
+                        <button id="tryAgainBtn" class="action-btn primary">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">Tentar Novamente</span>
+                        </button>
+                        <button id="backToMenuBtn3" class="action-btn secondary">
+                            <span class="btn-icon">🏠</span>
+                            <span class="btn-text">Menu Principal</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Vitória -->
+        <div id="winScreen" class="screen overlay">
+            <div class="victory-celebration">
+                <!-- Efeitos de partículas -->
+                <div class="confetti-container" id="confettiContainer"></div>
+                <div class="fireworks-container" id="fireworksContainer"></div>
+                
+                <div class="victory-content">
+                    <!-- Cabeçalho de vitória -->
+                    <div class="victory-header">
+                        <div class="victory-crown">👑</div>
+                        <h1 class="victory-title">MISSÃO CUMPRIDA!</h1>
+                        <h2 class="victory-subtitle">🌍 EcoHerói Salvou o Planeta! 🌱</h2>
+                        <div class="victory-glow"></div>
+                    </div>
+
+                    <!-- Ranking e Medalha -->
+                    <div class="achievement-section">
+                        <div class="medal-container">
+                            <div class="medal" id="victoryMedal">
+                                <div class="medal-icon">🏆</div>
+                                <div class="medal-text" id="medalText">Herói Ecológico</div>
+                            </div>
+                        </div>
+                        <div class="rank-display">
+                            <div class="rank-title">Classificação Final</div>
+                            <div class="rank-value" id="finalRank">MESTRE ECO</div>
+                        </div>
+                    </div>
+
+                    <!-- Estatísticas Principais -->
+                    <div class="main-stats">
+                        <div class="score-display">
+                            <div class="score-label">Pontuação Final</div>
+                            <div class="score-value" id="victoryScore">0</div>
+                            <div class="score-animation"></div>
+                        </div>
+                        
+                        <div class="level-display">
+                            <div class="level-label">Nível Alcançado</div>
+                            <div class="level-value" id="victoryLevel">1</div>
+                        </div>
+                    </div>
+
+                    <!-- Estatísticas Detalhadas -->
+                    <div class="detailed-stats">
+                        <h3>📊 Relatório de Desempenho</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">⏱️</div>
+                                <div class="stat-info">
+                                    <div class="stat-label">Tempo Total</div>
+                                    <div class="stat-value" id="victoryTime">0s</div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" data-stat="time"></div>
+                                </div>
+                            </div>
+                            
+
+                            <div class="stat-card">
+                                <div class="stat-icon">💎</div>
+                                <div class="stat-info">
+                                    <div class="stat-label">Precisão</div>
+                                    <div class="stat-value" id="victoryAccuracy">100%</div>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" data-stat="accuracy"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Energias Coletadas -->
+                    <div class="energy-collection">
+                        <h3>⚡ Arsenal de Energia Renovável</h3>
+                        <div class="energy-showcase">
+                            <div class="energy-card solar">
+                                <div class="energy-icon">☀️</div>
+                                <div class="energy-name">Energia Solar</div>
+                                <div class="energy-count" id="finalSolar">0</div>
+                                <div class="energy-progress">
+                                    <div class="energy-bar solar-bar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="energy-card wind">
+                                <div class="energy-icon">💨</div>
+                                <div class="energy-name">Energia Eólica</div>
+                                <div class="energy-count" id="finalWind">0</div>
+                                <div class="energy-progress">
+                                    <div class="energy-bar wind-bar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="energy-card hydro">
+                                <div class="energy-icon">💧</div>
+                                <div class="energy-name">Energia Hidrelétrica</div>
+                                <div class="energy-count" id="finalHydro">0</div>
+                                <div class="energy-progress">
+                                    <div class="energy-bar hydro-bar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="energy-total">
+                                <div class="total-icon">⚡</div>
+                                <div class="total-label">Energia Total Coletada</div>
+                                <div class="total-value" id="finalTotal">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mensagem Inspiracional -->
+                    <div class="eco-message">
+                        <div class="message-icon">🌍</div>
+                        <div class="message-content">
+                            <p class="message-main">Parabéns! Você é um verdadeiro defensor do meio ambiente!</p>
+                            <p class="message-sub">Sua jornada pela energia limpa inspirou uma nova geração de heróis ecológicos!</p>
+                            <div class="impact-stats">
+                                <span class="impact-item">🌱 <span id="treesPlanted">0</span> árvores plantadas</span>
+                                <span class="impact-item">💨 <span id="co2Reduced">0</span>kg CO₂ evitados</span>
+                                <span class="impact-item">🏠 <span id="homesEnergized">0</span> casas energizadas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Ação -->
+                    <div class="victory-actions">
+                        <button id="playAgainBtn" class="action-btn primary">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">Nova Missão</span>
+                        </button>
+                        <button id="shareScoreBtn" class="action-btn secondary">
+                            <span class="btn-icon">📤</span>
+                            <span class="btn-text">Compartilhar</span>
+                        </button>
+                        <button id="backToMenuBtn2" class="action-btn tertiary">
+                            <span class="btn-icon">🏠</span>
+                            <span class="btn-text">Menu Principal</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/energia-renovavel.js"></script>
+</body>
+</html>

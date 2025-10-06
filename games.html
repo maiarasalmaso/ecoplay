@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Explorar Jogos - EcoPlay</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">🌍</div>
+                    <span class="logo-text">EcoPlay</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="games.html" class="nav-link active">Explorar Jogos</a>
+                    <a href="index.html#about" class="nav-link">Sobre</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Hero -->
+    <section class="hero">
+        <!-- Elementos flutuantes de fundo -->
+        <div class="hero-animation">
+            <div class="floating-elements">
+                <div class="floating-item solar-panel">☀️</div>
+                <div class="floating-item wind-turbine">💨</div>
+                <div class="floating-item leaf">🍃</div>
+                <div class="floating-item recycle">♻️</div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <h1 class="hero-title">🎮 Explorar Jogos</h1>
+            <p class="hero-subtitle">Descubra jogos incríveis e aprenda sobre sustentabilidade de forma divertida!</p>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="difficulty-filter">Dificuldade:</label>
+                    <select id="difficulty-filter" class="filter-select">
+                        <option value="all">Todas</option>
+                        <option value="Fácil">Fácil</option>
+                        <option value="Médio">Médio</option>
+                        <option value="Difícil">Difícil</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="category-filter">Categoria:</label>
+                    <select id="category-filter" class="filter-select">
+                        <option value="all">Todas</option>
+                        <option value="educativo">Educativo</option>
+                        <option value="puzzle">Puzzle</option>
+                        <option value="aventura">Aventura</option>
+                        <option value="simulacao">Simulação</option>
+                        <option value="estrategia">Estratégia</option>
+                    </select>
+                </div>
+
+
+                
+                <div class="filter-group">
+                    <label for="age-filter">Idade:</label>
+                    <select id="age-filter" class="filter-select">
+                        <option value="all">Todas</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                    </select>
+                </div>
+                
+                <div class="search-group">
+                    <input type="text" id="search-input" class="search-input" placeholder="🔍 Buscar jogos...">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid de Jogos -->
+    <section class="games-section">
+        <div class="container">
+            <div class="games-stats">
+                <span id="games-count">Carregando jogos...</span>
+            </div>
+            
+            <div class="games-grid" id="games-grid">
+                <!-- Jogos serão carregados dinamicamente via JavaScript -->
+            </div>
+            
+            <!-- Mensagem quando não há jogos -->
+            <div class="no-games-message" id="no-games-message" style="display: none;">
+                <div class="no-games-icon">🎮</div>
+                <h3>Nenhum jogo encontrado</h3>
+                <p>Tente ajustar os filtros ou buscar por outros termos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Categorias em Destaque -->
+    <section class="featured-categories">
+        <div class="container">
+            <h2 class="section-title">🌟 Categorias em Destaque</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="educativo">
+                    <div class="category-icon">📚</div>
+                    <h3>Educativos</h3>
+                    <p>Aprenda brincando com jogos educativos sobre meio ambiente</p>
+                </div>
+                
+                <div class="category-card" data-category="puzzle">
+                    <div class="category-icon">🧩</div>
+                    <h3>Puzzles</h3>
+                    <p>Desafie sua mente com quebra-cabeças ecológicos</p>
+                </div>
+                
+                <div class="category-card" data-category="aventura">
+                    <div class="category-icon">🗺️</div>
+                    <h3>Aventuras</h3>
+                    <p>Explore mundos virtuais e salve o planeta</p>
+                </div>
+                
+                <div class="category-card" data-category="simulacao">
+                    <div class="category-icon">🏗️</div>
+                    <h3>Simulação</h3>
+                    <p>Construa cidades sustentáveis e gerencie recursos</p>
+                </div>
+                
+                <div class="category-card" data-category="estrategia">
+                    <div class="category-icon">🧠</div>
+                    <h3>Estratégia</h3>
+                    <p>Planeje e tome decisões estratégicas para um futuro sustentável</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 EcoPlay. Todos os direitos reservados. 🌱</p>
+            <p class="footer-university">Projeto de Extensão - Universidade Tecnológica Federal do Paraná (UTFPR)</p>
+            <p class="footer-developer">Desenvolvimento: Maiara de Souza Salmaso</p>
+            <p class="footer-advisor">Orientação: Profa. Dra. Larissa Maria Fernandes Gatti</p>
+        </div>
+    </footer>
+
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/games.js"></script>
+</body>
+</html>

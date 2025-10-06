@@ -1,0 +1,702 @@
+/* Estilos específicos para o modo multiplayer */
+
+/* Tela de Conexão */
+.connection-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+.connection-status {
+    margin: 2rem 0;
+}
+
+.connection-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.connection-indicator.connecting {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #8b6914;
+}
+
+.connection-indicator.connected {
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+}
+
+.connection-indicator.disconnected {
+    background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+    color: #C62828;
+    border: 2px solid #EF5350;
+}
+
+.connection-indicator.error {
+    background: linear-gradient(135deg, #f44336, #ef5350);
+    color: white;
+}
+
+.connect-btn {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    margin-top: 10px;
+}
+
+.connect-btn:hover {
+    background: linear-gradient(135deg, #45a049, #4CAF50);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.connect-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.indicator-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.connection-options {
+    animation: fadeInUp 0.5s ease;
+}
+
+.player-setup {
+    margin-bottom: 2rem;
+}
+
+.player-setup h2 {
+    color: #2E7D32;
+    margin-bottom: 1rem;
+}
+
+.room-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+}
+
+.action-btn.secondary {
+    background: linear-gradient(135deg, #2196F3, #42A5F5);
+    color: white;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Telas de Criar/Entrar em Sala */
+.room-setup-container,
+.join-room-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.back-btn {
+    background: #f5f5f5;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #e0e0e0;
+}
+
+.team-setup {
+    margin-bottom: 2rem;
+}
+
+.team-inputs {
+    display: grid;
+    gap: 1rem;
+}
+
+.team-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.difficulty-selection {
+    margin-bottom: 2rem;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.difficulty-btn {
+    padding: 1rem 1.5rem;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.difficulty-btn.active {
+    border-color: #4CAF50;
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+}
+
+.create-btn,
+.join-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.create-btn:hover,
+.join-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+/* Seleção de Equipe */
+.team-selection {
+    margin: 2rem 0;
+}
+
+.team-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.team-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.team-btn:hover {
+    border-color: #4CAF50;
+    transform: translateY(-2px);
+}
+
+.team-btn.selected {
+    border-color: #4CAF50;
+    background: linear-gradient(135deg, #E8F5E8, #F1F8E9);
+}
+
+.team-icon {
+    font-size: 2rem;
+}
+
+/* Lobby */
+.lobby-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.lobby-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #eee;
+}
+
+.lobby-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.copy-btn,
+.leave-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.copy-btn {
+    background: #2196F3;
+    color: white;
+}
+
+.leave-btn {
+    background: #f44336;
+    color: white;
+}
+
+.teams-lobby {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+.team-lobby {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.team-lobby h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #2E7D32;
+}
+
+.vs-lobby {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #666;
+    text-align: center;
+    align-self: center;
+}
+
+.players-list {
+    min-height: 100px;
+}
+
+.player-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.player-item.host {
+    background: linear-gradient(135deg, #FFD700, #FFF176);
+}
+
+.player-icon {
+    font-size: 1.2rem;
+}
+
+.lobby-info {
+    text-align: center;
+}
+
+.game-settings {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.host-controls {
+    margin-bottom: 1rem;
+}
+
+.start-game-btn {
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #4CAF50, #66BB6A);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.start-game-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.waiting-message {
+    color: #666;
+    font-style: italic;
+}
+
+/* Jogo Multiplayer */
+.game-header-playing {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.game-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2E7D32;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.team {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.team.active {
+    border: 3px solid #4CAF50;
+    box-shadow: 0 4px 20px rgba(76, 175, 80, 0.3);
+}
+
+.team-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2E7D32;
+    margin-bottom: 0.5rem;
+}
+
+.team-score {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #4CAF50;
+    margin-bottom: 1rem;
+}
+
+.team-players {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.team-player {
+    font-size: 0.9rem;
+    color: #666;
+    padding: 0.25rem 0.5rem;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+
+.team-player.current {
+    background: #E8F5E8;
+    color: #2E7D32;
+    font-weight: 600;
+}
+
+.current-team-indicator {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #4CAF50;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #E8F5E8, #F1F8E9);
+    border-radius: 10px;
+}
+
+/* Mensagens de Status */
+.status-messages {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 300px;
+}
+
+.status-message {
+    background: white;
+    border-left: 4px solid #4CAF50;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    animation: slideInRight 0.3s ease;
+}
+
+.status-message.error {
+    border-left-color: #f44336;
+}
+
+.status-message.warning {
+    border-left-color: #ff9800;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Área de Alternativas */
+.alternatives-area {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.alternatives-container h3 {
+    text-align: center;
+    color: #2E7D32;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.alternatives-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.alternative-btn {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.alternative-btn:hover {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    border-color: #2196F3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+}
+
+.alternative-btn.selected {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    border-color: #4CAF50;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.alternative-btn.correct {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    border-color: #4CAF50;
+    color: white;
+    animation: correctPulse 0.6s ease;
+}
+
+.alternative-btn.incorrect {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    border-color: #f44336;
+    color: white;
+    animation: incorrectShake 0.6s ease;
+}
+
+.alternative-btn.disabled {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.alternative-letter {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.alternative-btn.selected .alternative-letter,
+.alternative-btn.correct .alternative-letter {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes correctPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes incorrectShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .teams-lobby {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .vs-lobby {
+        order: 2;
+        font-size: 1.5rem;
+    }
+    
+    .team-lobby:first-child {
+        order: 1;
+    }
+    
+    .team-lobby:last-child {
+        order: 3;
+    }
+    
+    .scoreboard {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .vs-indicator {
+        order: 2;
+        font-size: 1.5rem;
+    }
+    
+    .team:first-child {
+        order: 1;
+    }
+    
+    .team:last-child {
+        order: 3;
+    }
+    
+    .room-actions,
+    .team-buttons {
+        flex-direction: column;
+    }
+    
+    .game-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    /* Responsividade para alternativas */
+    .alternatives-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .alternative-btn {
+        padding: 12px 15px;
+        font-size: 14px;
+        min-height: 50px;
+    }
+    
+    .alternative-letter {
+        width: 25px;
+        height: 25px;
+        margin-right: 10px;
+    }
+}

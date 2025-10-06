@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuiz - Teste seus Conhecimentos!</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/quiz-styles.css">
+    <link rel="stylesheet" href="mobile/mobile-responsive.css">
+    <link rel="stylesheet" href="mobile/games-mobile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo-container">
+                <div class="logo" onclick="goHome()">
+                    <svg width="50" height="50" viewBox="0 0 50 50" class="logo-icon">
+                        <circle cx="25" cy="25" r="20" fill="#4CAF50" stroke="#2196F3" stroke-width="2"/>
+                        <path d="M15 25 L22 32 L35 18" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <circle cx="35" cy="15" r="3" fill="#FFD700"/>
+                        <path d="M32 12 L38 12 M35 9 L35 15" stroke="#FFD700" stroke-width="2"/>
+                    </svg>
+                    <span class="logo-text">EcoPlay</span>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="#" class="nav-link active">EcoQuiz</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="quiz-main">
+        <!-- Tela de Início do Quiz -->
+        <section id="quiz-start" class="quiz-screen active">
+            <div class="container">
+                <div class="quiz-intro">
+                    <div class="quiz-logo">
+                        <svg width="120" height="120" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="50" fill="#4CAF50" opacity="0.2"/>
+                            <circle cx="60" cy="60" r="35" fill="#4CAF50"/>
+                            <text x="60" y="75" text-anchor="middle" fill="white" font-size="30" font-weight="bold">?</text>
+                            <circle cx="90" cy="30" r="12" fill="#FFD700"/>
+                            <path d="M84 24 L96 24 M90 18 L90 30" stroke="#FF9800" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <h1 class="quiz-title">EcoQuiz</h1>
+                    <p class="quiz-description">
+                        Teste seus conhecimentos sobre energia renovável, sustentabilidade e cuidados com o meio ambiente!
+                    </p>
+                    <div class="quiz-info">
+                        <div class="info-item">
+                            <span class="info-icon">📝</span>
+                            <span>10 Perguntas</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⏱️</span>
+                            <span>2 minutos por pergunta</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🏆</span>
+                            <span>Ganhe pontos e medalhas!</span>
+                        </div>
+                    </div>
+                    
+                    <button class="start-quiz-btn" onclick="startQuiz()" id="startQuizBtn">
+                        <span>Começar Quiz!</span>
+                        <div class="button-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tela do Quiz -->
+        <section id="quiz-game" class="quiz-screen">
+            <div class="container">
+                <div class="quiz-header">
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">Pergunta 1 de 10</span>
+                    </div>
+                    <div class="quiz-score">
+                        <span class="score-label">Pontos:</span>
+                        <span class="score-value" id="scoreValue">0</span>
+                    </div>
+                    <div class="quiz-timer">
+                        <span class="timer-icon">⏰</span>
+                        <span class="timer-value" id="timerValue">120</span>
+                    </div>
+                </div>
+
+                <div class="quiz-content">
+                    <div class="question-container">
+                        <h2 class="question-text" id="questionText">Carregando pergunta...</h2>
+                        <div class="question-image" id="questionImage"></div>
+                    </div>
+
+                    <div class="answers-container" id="answersContainer">
+                        <!-- Respostas serão inseridas dinamicamente -->
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button class="quiz-btn secondary" onclick="skipQuestion()" id="skipBtn">
+                            Pular Pergunta
+                        </button>
+                        <button class="quiz-btn primary" onclick="nextQuestion()" id="nextBtn" disabled>
+                            Próxima
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tela de Resultados -->
+        <section id="quiz-results" class="quiz-screen">
+            <div class="container">
+                <div class="results-container">
+                    <div class="results-header">
+                        <div class="results-medal" id="resultsMedal">🏆</div>
+                        <h2 class="results-title" id="resultsTitle">Parabéns!</h2>
+                        <p class="results-subtitle" id="resultsSubtitle">Você completou o EcoQuiz!</p>
+                    </div>
+
+                    <div class="results-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="finalScore">0</span>
+                            <span class="stat-label">Pontos</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="correctAnswers">0</span>
+                            <span class="stat-label">Acertos</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="accuracy">0%</span>
+                            <span class="stat-label">Precisão</span>
+                        </div>
+                    </div>
+
+                    <div class="results-message" id="resultsMessage">
+                        <p>Continue aprendendo sobre sustentabilidade!</p>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="quiz-btn secondary" onclick="goHome()">
+                            Voltar ao Início
+                        </button>
+                        <button class="quiz-btn primary" onclick="restartQuiz()">
+                            Jogar Novamente
+                        </button>
+                        <button class="quiz-btn minigames" onclick="goToMinigames()">
+                            🎮 Mini Games
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Feedback de Resposta -->
+    <div id="answerFeedback" class="answer-feedback">
+        <div class="feedback-content">
+            <div class="feedback-icon" id="feedbackIcon">✅</div>
+            <div class="feedback-text" id="feedbackText">Correto!</div>
+            <div class="feedback-explanation" id="feedbackExplanation"></div>
+        </div>
+    </div>
+
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+    <script src="js/menu-click-sounds.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/quiz-script.js"></script>
+</body>
+</html>

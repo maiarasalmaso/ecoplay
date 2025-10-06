@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - EcoPlay</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            color: white;
+        }
+        .test-container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🌍 EcoPlay - Teste de Funcionamento</h1>
+        <p>Esta é uma página de teste para verificar se o servidor está funcionando corretamente.</p>
+        
+        <button onclick="testFunction()">Testar JavaScript</button>
+        <button onclick="window.location.href='games.html'">Ir para Jogos</button>
+        <button onclick="window.location.href='index.html'">Ir para Início</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function testFunction() {
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <h3>✅ Teste Realizado com Sucesso!</h3>
+                <p>JavaScript está funcionando corretamente.</p>
+                <p>Hora atual: ${new Date().toLocaleString()}</p>
+                <p>Navegador: ${navigator.userAgent.split(' ')[0]}</p>
+            `;
+        }
+        
+        // Teste automático ao carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Página carregada com sucesso!');
+            console.log('✅ JavaScript funcionando!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+/* CSS Mobile Específico para Jogos - EcoPlay */
+/* Melhorias específicas para a jogabilidade em dispositivos móveis */
+
+/* Configurações gerais para jogos em mobile */
+@media (max-width: 768px) {
+    /* Game containers */
+    .game-container,
+    #gameContainer,
+    #game-container {
+        padding: 0.5rem;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+    
+    /* Game headers melhorados */
+    .game-header {
+        padding: 1rem 0.5rem;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .game-title {
+        font-size: 1.5rem;
+        margin: 0;
+        flex: 1;
+        text-align: center;
+    }
+    
+    .back-button,
+    .back-btn {
+        order: -1;
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+        min-width: auto;
+        flex-shrink: 0;
+    }
+    
+    /* Game stats melhorados */
+    .game-stats,
+    .stats-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 0.5rem;
+        margin: 0.5rem 0;
+    }
+    
+    .stat-item,
+    .score,
+    .level,
+    .lives,
+    .time {
+        background: rgba(255,255,255,0.15);
+        padding: 0.4rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        min-width: 60px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+    }
+    
+    /* Game boards responsivos */
+    .game-board,
+    .memory-board,
+    .sudoku-grid,
+    .color-grid,
+    .quiz-container {
+        max-width: 100%;
+        margin: 1rem auto;
+        padding: 0.5rem;
+        box-sizing: border-box;
+    }
+    
+    /* Memory game específico */
+    .memory-board {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+        max-width: 350px;
+        margin: 1rem auto;
+    }
+    
+    .memory-card {
+        aspect-ratio: 1;
+        min-height: 60px;
+        font-size: 1.5rem;
+        border-radius: 10px;
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+    
+    /* Sudoku específico */
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 1px;
+        max-width: 350px;
+        margin: 1rem auto;
+        background: #333;
+        border: 2px solid #333;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .sudoku-cell {
+        aspect-ratio: 1;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        touch-action: manipulation;
+        min-height: 35px;
+    }
+    
+    /* Color match específico */
+    .color-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+        max-width: 320px;
+        margin: 1rem auto;
+    }
+    
+    .color-card {
+        aspect-ratio: 1;
+        border-radius: 12px;
+        cursor: pointer;
+        touch-action: manipulation;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+    
+    /* Quiz específico */
+    .quiz-container {
+        padding: 1rem;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .question-container {
+        background: rgba(255,255,255,0.1);
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(10px);
+    }
+    
+    .question-text {
+        font-size: 1.1rem;
+        line-height: 1.4;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    
+    .options-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .option-button {
+        padding: 1rem;
+        border: none;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.2);
+        color: white;
+        font-size: 0.95rem;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: all 0.3s ease;
+        text-align: left;
+        min-height: 50px;
+    }
+    
+    .option-button:hover,
+    .option-button:focus {
+        background: rgba(255,255,255,0.3);
+        transform: translateY(-2px);
+    }
+    
+    /* Game controls melhorados */
+    .game-controls,
+    .controls-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 1rem 0.5rem;
+        margin-top: 1rem;
+    }
+    
+    .game-btn,
+    .btn,
+    .control-btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+        min-width: 120px;
+        min-height: 44px;
+        transition: all 0.3s ease;
+    }
+    
+    .primary-btn {
+        background: linear-gradient(135deg, #4CAF50, #45a049);
+        color: white;
+    }
+    
+    .secondary-btn {
+        background: linear-gradient(135deg, #2196F3, #1976D2);
+        color: white;
+    }
+    
+    .danger-btn {
+        background: linear-gradient(135deg, #f44336, #d32f2f);
+        color: white;
+    }
+    
+    /* Modals responsivos */
+    .modal,
+    .game-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 1rem;
+        box-sizing: border-box;
+    }
+    
+    .modal-content {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+        text-align: center;
+        color: white;
+        max-width: 350px;
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        backdrop-filter: blur(10px);
+    }
+    
+    .modal-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+    
+    .modal-text {
+        font-size: 1rem;
+        line-height: 1.4;
+        margin-bottom: 1.5rem;
+    }
+    
+    .modal-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .modal-btn {
+        width: 100%;
+        padding: 0.8rem;
+        border: none;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+        min-height: 44px;
+    }
+    
+    /* Progress bars */
+    .progress-container {
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 1rem 0;
+        height: 8px;
+    }
+    
+    .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #4CAF50, #45a049);
+        transition: width 0.3s ease;
+        border-radius: 10px;
+    }
+    
+    /* Timer específico */
+    .timer-container {
+        background: rgba(255,255,255,0.15);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-align: center;
+        margin: 0.5rem auto;
+        max-width: 150px;
+        backdrop-filter: blur(10px);
+    }
+    
+    /* Instruções do jogo */
+    .game-instructions {
+        background: rgba(255,255,255,0.1);
+        padding: 1rem;
+        border-radius: 15px;
+        margin: 1rem 0;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        text-align: center;
+        backdrop-filter: blur(10px);
+    }
+    
+    /* Floating elements - ocultar em mobile para performance */
+    .floating-elements,
+    .floating-emoji,
+    .floating-element {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Ajustes para telas muito pequenas */
+    .game-container,
+    #gameContainer,
+    #game-container {
+        padding: 0.25rem;
+    }
+    
+    .game-title {
+        font-size: 1.3rem;
+    }
+    
+    .memory-board {
+        max-width: 300px;
+        gap: 0.3rem;
+    }
+    
+    .memory-card {
+        min-height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .sudoku-grid {
+        max-width: 300px;
+    }
+    
+    .sudoku-cell {
+        min-height: 30px;
+        font-size: 0.9rem;
+    }
+    
+    .color-grid {
+        max-width: 280px;
+        gap: 0.3rem;
+    }
+    
+    .color-card {
+        min-height: 50px;
+        font-size: 1rem;
+    }
+    
+    .quiz-container {
+        padding: 0.5rem;
+    }
+    
+    .question-container {
+        padding: 1rem;
+    }
+    
+    .question-text {
+        font-size: 1rem;
+    }
+    
+    .option-button {
+        padding: 0.8rem;
+        font-size: 0.85rem;
+        min-height: 44px;
+    }
+    
+    .game-btn,
+    .btn,
+    .control-btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.85rem;
+        min-width: 100px;
+    }
+    
+    .modal-content {
+        padding: 1.5rem 1rem;
+        max-width: 320px;
+    }
+    
+    .modal-title {
+        font-size: 1.3rem;
+    }
+    
+    .modal-text {
+        font-size: 0.9rem;
+    }
+}
+
+/* Landscape orientation para jogos */
+@media (max-width: 768px) and (orientation: landscape) {
+    .game-container,
+    #gameContainer,
+    #game-container {
+        padding: 0.5rem;
+    }
+    
+    .game-header {
+        padding: 0.5rem;
+    }
+    
+    .game-title {
+        font-size: 1.4rem;
+    }
+    
+    .memory-board,
+    .sudoku-grid,
+    .color-grid {
+        max-width: 400px;
+    }
+    
+    .game-controls {
+        flex-direction: row;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+    
+    .modal-content {
+        max-width: 400px;
+    }
+}
+
+/* Melhorias de acessibilidade para touch */
+@media (max-width: 768px) {
+    /* Aumentar área de toque para elementos pequenos */
+    .sudoku-cell,
+    .memory-card,
+    .color-card,
+    .option-button {
+        position: relative;
+    }
+    
+    .sudoku-cell::before,
+    .memory-card::before,
+    .color-card::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        z-index: -1;
+    }
+    
+    /* Feedback visual melhorado */
+    .memory-card:active,
+    .sudoku-cell:active,
+    .color-card:active,
+    .option-button:active,
+    .game-btn:active {
+        transform: scale(0.95);
+        transition: transform 0.1s ease;
+    }
+    
+    /* Prevenir seleção de texto durante o jogo */
+    .game-container,
+    .memory-board,
+    .sudoku-grid,
+    .color-grid {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+    
+    /* Scroll suave para navegação */
+    html {
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+}

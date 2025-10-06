@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoDireções</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/eco-directions.css" />
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <a href="games.html" class="back-button" aria-label="Voltar para jogos">⟵ Voltar</a>
+      <h1 class="game-title">EcoDireções: Reciclagem Direcional</h1>
+    </header>
+
+    <section class="game-stats" aria-label="Estatísticas do jogo">
+      <div class="stat"><span>Nível:</span> <span id="levelValue">1</span></div>
+      <div class="stat"><span>Pontos:</span> <span id="scoreValue">0</span></div>
+      <div class="stat"><span>Vidas:</span> <span id="livesValue">3</span></div>
+      <div class="stat"><span>Tempo:</span> <span id="timeValue">60s</span></div>
+    </section>
+
+    <section id="instructionsPanel" class="instructions-panel" aria-label="Instruções">
+      <h2>Como jogar</h2>
+      <p>Um item de energia aparece no centro. Envie-o para a lixeira correta usando as setas do teclado (ou WASD):</p>
+      <ul class="mapping-list">
+        <li><strong>Cima</strong> → <span class="color-pill yellow">Amarelo</span></li>
+        <li><strong>Direita</strong> → <span class="color-pill blue">Azul</span> (Hidro)</li>
+        <li><strong>Baixo</strong> → <span class="color-pill lightblue">Azul Claro</span> (Eólica)</li>
+        <li><strong>Esquerda</strong> → <span class="color-pill green">Verde</span></li>
+      </ul>
+
+      <div class="memory-controls">
+        <label class="memory-toggle">
+          <input type="checkbox" id="memoryModeToggle" />
+          Modo Memória (mostrar só a cor)
+        </label>
+        <p class="memory-hint">Ative para ocultar ícones e rótulos dos bins. Ideal para treinar memória visual por cor.</p>
+      </div>
+
+      <button id="startButton" class="start-button">Começar!</button>
+    </section>
+
+    <main class="game-area" aria-label="Área do jogo">
+      <div id="activeItem" class="active-item" aria-live="polite" aria-atomic="true">
+        <div class="item-emoji" id="itemEmoji">✨</div>
+        <div class="item-label" id="itemLabel">Pronto?</div>
+      </div>
+
+      <div class="bins">
+        <div id="bin-up" class="bin bin-up" aria-label="Bin Cima">
+          <div class="zone-icon">⬆️</div>
+          <div class="zone-label">Cima • Amarelo</div>
+        </div>
+        <div id="bin-right" class="bin bin-right" aria-label="Bin Direita">
+          <div class="zone-icon">➡️</div>
+          <div class="zone-label">Direita • Azul (Hidro)</div>
+        </div>
+        <div id="bin-down" class="bin bin-down" aria-label="Bin Baixo">
+          <div class="zone-icon">⬇️</div>
+          <div class="zone-label">Baixo • Azul Claro (Eólica)</div>
+        </div>
+        <div id="bin-left" class="bin bin-left" aria-label="Bin Esquerda">
+          <div class="zone-icon">⬅️</div>
+          <div class="zone-label">Esquerda • Verde</div>
+        </div>
+      </div>
+
+      <div class="feedback-area" aria-live="polite">
+        <div id="feedbackMessage" class="feedback-message"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/eco-directions.js"></script>
+</body>
+</html>

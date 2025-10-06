@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Áudio - EcoSons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .test-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .success { background: rgba(76, 175, 80, 0.3); }
+        .error { background: rgba(244, 67, 54, 0.3); }
+        .info { background: rgba(33, 150, 243, 0.3); }
+    </style>
+    <script src="audio/audio-config.js"></script>
+    <script src="audio/audio-unified.js"></script>
+</head>
+<body>
+    <h1>🔊 Teste de Áudio - EcoSons</h1>
+    
+    <div class="test-container">
+        <h2>Status do Sistema</h2>
+        <div id="systemStatus" class="status info">Verificando sistema...</div>
+        <button onclick="checkSystem()">Verificar Sistema</button>
+        <button onclick="initializeAudio()">Inicializar Áudio</button>
+    </div>
+
+    <div class="test-container">
+        <h2>Teste de Sons Individuais</h2>
+        <div id="soundStatus" class="status info">Clique nos botões para testar os sons</div>
+        
+        <h3>Sons de Energia Renovável:</h3>
+        <button onclick="testSound('wind', 'Vento')">🌪️ Vento</button>
+        <button onclick="testSound('solar', 'Solar')">☀️ Solar</button>
+        <button onclick="testSound('hydro', 'Hidrelétrica')">💧 Hidrelétrica</button>
+        <button onclick="testSound('water', 'Água')">🌊 Água</button>
+        
+        <h3>Sons de Feedback:</h3>
+        <button onclick="testSound('levelComplete', 'Nível Completo')">✅ Nível Completo</button>
+        <button onclick="testSound('energy', 'Energia')">⚡ Energia</button>
+        <button onclick="testSound('quizCorrect', 'Resposta Correta')">🎯 Resposta Correta</button>
+    </div>
+
+    <div class="test-container">
+        <h2>Teste do EcoSons</h2>
+        <div id="ecosonsStatus" class="status info">Teste específico do jogo EcoSons</div>
+        <button onclick="testEcoSonsIntegration()">Testar Integração EcoSons</button>
+        <button onclick="simulateGameSound()">Simular Som do Jogo</button>
+    </div>
+
+    <div class="test-container">
+        <h2>Console de Debug</h2>
+        <div id="debugConsole" style="background: black; color: lime; padding: 10px; border-radius: 5px; font-family: monospace; height: 200px; overflow-y: auto;"></div>
+        <button onclick="clearDebug()">Limpar Console</button>
+    </div>
+
+    <script>
+        // Redirecionar console.log para nossa div de debug
+        const originalLog = console.log;
+        const debugDiv = document.getElementById('debugConsole');
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            const message = args.join(' ');
+            debugDiv.innerHTML += message + '\n';
+            debugDiv.scrollTop = debugDiv.scrollHeight;
+        };
+
+        function clearDebug() {
+            debugDiv.innerHTML = '';
+        }
+
+        function updateStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `status ${type}`;
+        }
+
+        function checkSystem() {
+            console.log('=== VERIFICAÇÃO DO SISTEMA ===');
+            
+            // Verificar se os objetos existem
+            const hasAudioManager = !!window.audioManager;
+            const hasAudioUnified = !!window.audioUnified;
+            
+            console.log('window.audioManager existe:', hasAudioManager);
+            console.log('window.audioUnified existe:', hasAudioUnified);
+            
+            if (hasAudioManager) {
+                console.log('AudioManager estado:', window.audioManager.getAudioState());
+                console.log('AudioManager pronto:', window.audioManager.isAudioReady());
+            }
+            
+            if (hasAudioUnified) {
+                console.log('AudioUnified inicializado:', window.audioUnified.isInitialized);
+                console.log('AudioUnified sons disponíveis:', Object.keys(window.audioUnified.sounds || {}));
+            }
+            
+            const status = hasAudioManager && hasAudioUnified ? 
+                'Sistema de áudio carregado com sucesso!' : 
+                'Problema no carregamento do sistema de áudio';
+            
+            updateStatus('systemStatus', status, hasAudioManager && hasAudioUnified ? 'success' : 'error');
+        }
+
+        function initializeAudio() {
+            console.log('=== INICIALIZANDO ÁUDIO ===');
+            
+            if (window.audioManager) {
+                window.audioManager.forceInitialize().then(() => {
+                    console.log('AudioManager inicializado com sucesso');
+                    updateStatus('systemStatus', 'AudioManager inicializado!', 'success');
+                }).catch(error => {
+                    console.error('Erro ao inicializar AudioManager:', error);
+                    updateStatus('systemStatus', 'Erro na inicialização: ' + error.message, 'error');
+                });
+            }
+            
+            if (window.audioUnified) {
+                window.audioUnified.init();
+                console.log('AudioUnified inicializado');
+            }
+        }
+
+        function testSound(soundName, displayName) {
+            console.log(`=== TESTANDO SOM: ${displayName} (${soundName}) ===`);
+            
+            if (!window.audioUnified) {
+                console.error('Sistema de áudio unificado não disponível');
+                updateStatus('soundStatus', 'Sistema não disponível!', 'error');
+                return;
+            }
+            
+            const success = window.audioUnified.playSound(soundName, 1.0, 'test');
+            console.log(`Resultado da reprodução de ${soundName}:`, success);
+            
+            const message = success ? 
+                `Som "${displayName}" reproduzido com sucesso!` : 
+                `Falha ao reproduzir som "${displayName}"`;
+            
+            updateStatus('soundStatus', message, success ? 'success' : 'error');
+        }
+
+        function testEcoSonsIntegration() {
+            console.log('=== TESTE DE INTEGRAÇÃO ECOSONS ===');
+            
+            // Simular a classe EcoSonsGame
+            const testGame = {
+                useUnifiedSystem: true,
+                playSyntheticSound: function(soundType) {
+                    console.log(`EcoSons: Tentando reproduzir som: ${soundType}`);
+                    console.log(`EcoSons: useUnifiedSystem = ${this.useUnifiedSystem}`);
+                    console.log(`EcoSons: window.audioUnified existe = ${!!window.audioUnified}`);
+                    
+                    if (this.useUnifiedSystem && window.audioUnified) {
+                        const soundMapping = {
+                            'wind': 'wind',
+                            'strongWind': 'wind',
+                            'water': 'water',
+                            'waves': 'hydro',
+                            'birds': 'levelComplete',
+                            'rain': 'water',
+                            'turbine': 'wind',
+                            'forest': 'levelComplete',
+                            'fire': 'energy',
+                            'solar': 'solar',
+                            'underground': 'energy',
+                            'volcano': 'energy'
+                        };
+                        
+                        const mappedSound = soundMapping[soundType] || 'energy';
+                        console.log(`EcoSons: Reproduzindo som ${soundType} -> ${mappedSound}`);
+                        
+                        const success = window.audioUnified.playSound(mappedSound, 1.0, 'ecosons');
+                        console.log(`EcoSons: Resultado da reprodução: ${success}`);
+                        
+                        return success;
+                    }
+                    return false;
+                }
+            };
+            
+            // Testar alguns sons
+            const testSounds = ['wind', 'solar', 'water', 'birds'];
+            let successCount = 0;
+            
+            testSounds.forEach(sound => {
+                const success = testGame.playSyntheticSound(sound);
+                if (success) successCount++;
+            });
+            
+            const message = `Teste EcoSons: ${successCount}/${testSounds.length} sons reproduzidos com sucesso`;
+            updateStatus('ecosonsStatus', message, successCount > 0 ? 'success' : 'error');
+        }
+
+        function simulateGameSound() {
+            console.log('=== SIMULANDO SOM DO JOGO ===');
+            
+            // Simular uma pergunta do jogo
+            const energyTypes = ['wind', 'solar', 'water', 'hydro'];
+            const randomEnergy = energyTypes[Math.floor(Math.random() * energyTypes.length)];
+            
+            console.log(`Simulando pergunta sobre energia: ${randomEnergy}`);
+            testSound(randomEnergy, `Energia ${randomEnergy}`);
+        }
+
+        // Inicializar quando a página carregar
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                checkSystem();
+            }, 1000);
+        });
+
+        // Adicionar listener para interação do usuário
+        document.addEventListener('click', () => {
+            if (window.audioManager && !window.audioManager.userInteracted) {
+                window.audioManager.markUserInteraction();
+                console.log('Interação do usuário detectada');
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
